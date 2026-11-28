@@ -1,6 +1,6 @@
 # Test262 — z-* engine divergence report
 
-Total: 47381 tests | ran: 45639 | **PASS: 43396 (95.1% of those ran)** | FAIL: 2243 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
+Total: 47381 tests | ran: 45639 | **PASS: 43463 (95.2% of those ran)** | FAIL: 2176 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
 
 
 ## Pass rate by area
@@ -9,7 +9,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 43396 (95.1% of those ran)** | FAIL: 2
 |---|---|---|---|---|---|---|
 | test/built-ins/AbstractModuleSource | 0 | 8 | 0 | 0 | 0 | 0.0% |
 | test/built-ins/AggregateError | 24 | 1 | 0 | 0 | 0 | 96.0% |
-| test/built-ins/Array | 2940 | 105 | 0 | 0 | 36 | 96.6% |
+| test/built-ins/Array | 2950 | 95 | 0 | 0 | 36 | 96.9% |
 | test/built-ins/ArrayBuffer | 183 | 38 | 0 | 0 | 0 | 82.8% |
 | test/built-ins/ArrayIteratorPrototype | 19 | 0 | 0 | 0 | 8 | 100.0% |
 | test/built-ins/AsyncDisposableStack | 103 | 1 | 0 | 0 | 0 | 99.0% |
@@ -40,7 +40,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 43396 (95.1% of those ran)** | FAIL: 2
 | test/built-ins/Number | 339 | 1 | 0 | 0 | 0 | 99.7% |
 | test/built-ins/Object | 3395 | 5 | 0 | 0 | 11 | 99.9% |
 | test/built-ins/Promise | 725 | 1 | 0 | 0 | 3 | 99.9% |
-| test/built-ins/Proxy | 261 | 39 | 0 | 0 | 11 | 87.0% |
+| test/built-ins/Proxy | 262 | 38 | 0 | 0 | 11 | 87.3% |
 | test/built-ins/Reflect | 153 | 0 | 0 | 0 | 0 | 100.0% |
 | test/built-ins/RegExp | 1793 | 85 | 0 | 0 | 1 | 95.5% |
 | test/built-ins/RegExpStringIteratorPrototype | 17 | 0 | 0 | 0 | 0 | 100.0% |
@@ -48,10 +48,10 @@ Total: 47381 tests | ran: 45639 | **PASS: 43396 (95.1% of those ran)** | FAIL: 2
 | test/built-ins/SetIteratorPrototype | 11 | 0 | 0 | 0 | 0 | 100.0% |
 | test/built-ins/ShadowRealm | 0 | 64 | 0 | 0 | 0 | 0.0% |
 | test/built-ins/SharedArrayBuffer | 80 | 24 | 0 | 0 | 0 | 76.9% |
-| test/built-ins/String | 1216 | 4 | 0 | 0 | 3 | 99.7% |
+| test/built-ins/String | 1217 | 3 | 0 | 0 | 3 | 99.8% |
 | test/built-ins/StringIteratorPrototype | 7 | 0 | 0 | 0 | 0 | 100.0% |
 | test/built-ins/SuppressedError | 21 | 1 | 0 | 0 | 0 | 95.5% |
-| test/built-ins/Symbol | 77 | 19 | 0 | 0 | 2 | 80.2% |
+| test/built-ins/Symbol | 78 | 18 | 0 | 0 | 2 | 81.2% |
 | test/built-ins/Temporal | 4603 | 0 | 0 | 0 | 0 | 100.0% |
 | test/built-ins/ThrowTypeError | 13 | 1 | 0 | 0 | 0 | 92.9% |
 | test/built-ins/TypedArray | 1239 | 199 | 0 | 0 | 8 | 86.2% |
@@ -74,16 +74,16 @@ Total: 47381 tests | ran: 45639 | **PASS: 43396 (95.1% of those ran)** | FAIL: 2
 | test/language/arguments-object | 206 | 0 | 0 | 0 | 57 | 100.0% |
 | test/language/asi | 102 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/block-scope | 145 | 0 | 0 | 0 | 0 | 100.0% |
-| test/language/comments | 51 | 1 | 0 | 0 | 0 | 98.1% |
+| test/language/comments | 52 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/computed-property-names | 48 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/destructuring | 17 | 1 | 0 | 0 | 1 | 94.4% |
 | test/language/directive-prologue | 5 | 0 | 0 | 0 | 57 | 100.0% |
 | test/language/eval-code | 126 | 1 | 0 | 0 | 220 | 99.2% |
 | test/language/export | 3 | 0 | 0 | 0 | 0 | 100.0% |
-| test/language/expressions | 9836 | 678 | 0 | 0 | 588 | 93.6% |
+| test/language/expressions | 9860 | 654 | 0 | 0 | 588 | 93.8% |
 | test/language/function-code | 108 | 0 | 0 | 0 | 109 | 100.0% |
 | test/language/future-reserved-words | 48 | 0 | 0 | 0 | 7 | 100.0% |
-| test/language/global-code | 36 | 1 | 0 | 0 | 5 | 97.3% |
+| test/language/global-code | 37 | 0 | 0 | 0 | 5 | 100.0% |
 | test/language/identifier-resolution | 9 | 0 | 0 | 0 | 5 | 100.0% |
 | test/language/identifiers | 264 | 4 | 0 | 0 | 0 | 98.5% |
 | test/language/import | 13 | 115 | 0 | 0 | 0 | 10.2% |
@@ -96,7 +96,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 43396 (95.1% of those ran)** | FAIL: 2
 | test/language/rest-parameters | 11 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/source-text | 1 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/statementList | 80 | 0 | 0 | 0 | 0 | 100.0% |
-| test/language/statements | 8668 | 197 | 0 | 0 | 472 | 97.8% |
+| test/language/statements | 8696 | 169 | 0 | 0 | 472 | 98.1% |
 | test/language/types | 102 | 2 | 0 | 0 | 9 | 98.1% |
 | test/language/white-space | 67 | 0 | 0 | 0 | 0 | 100.0% |
 
@@ -105,7 +105,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 43396 (95.1% of those ran)** | FAIL: 2
 - **467x** `async incomplete: SyntaxError: UnexpectedToken`
   - e.g.: `test/language/expressions/class/cpn-class-expr-accessors-computed-property-name-from-await-expression.js`
 - **322x** `SyntaxError: UnexpectedToken`
-  - e.g.: `test/language/expressions/dynamic-import/returns-promise.js`
+  - e.g.: `test/language/expressions/dynamic-import/always-create-new-promise.js`
 - **172x** `Uncaught TypeError: createRealm is not a function`
   - e.g.: `test/language/eval-code/indirect/realm.js`
 - **142x** `SyntaxError: MissingSemicolon`
@@ -115,19 +115,19 @@ Total: 47381 tests | ran: 45639 | **PASS: 43396 (95.1% of those ran)** | FAIL: 2
 - **79x** `Uncaught TypeError: undefined is not a function`
   - e.g.: `test/language/expressions/class/private-getter-brand-check-multiple-evaluations-of-class-realm-function-ctor.js`
 - **76x** `Uncaught { message: implements ArrayBuffer.prototype.resize Expected SameValue(«"undefined"», «"function"») to`
-  - e.g.: `test/built-ins/DataView/prototype/getBigInt64/resizable-buffer.js`
+  - e.g.: `test/built-ins/DataView/prototype/getFloat16/resizable-buffer.js`
 - **67x** `Uncaught { message: Expected SameValue(«"undefined"», «"function"») to be true }`
   - e.g.: `test/built-ins/AbstractModuleSource/length.js`
-- **60x** `Uncaught TypeError: Cannot read properties of undefined (reading '…')`
-  - e.g.: `test/language/expressions/optional-chaining/optional-call-preserves-this.js`
+- **59x** `Uncaught TypeError: Cannot read properties of undefined (reading '…')`
+  - e.g.: `test/built-ins/Atomics/notify/count-defaults-to-infinity-missing.js`
 - **57x** `Uncaught ReferenceError: ShadowRealm is not defined`
   - e.g.: `test/built-ins/ShadowRealm/extensibility.js`
 - **54x** `async incomplete: SyntaxError: MissingSemicolon`
   - e.g.: `test/language/import/import-attributes/json-idempotency.js`
 - **53x** `async incomplete: Uncaught TypeError: Cannot read properties of undefined (reading '…')`
-  - e.g.: `test/built-ins/Atomics/waitAsync/false-for-timeout-agent.js`
+  - e.g.: `test/built-ins/Atomics/waitAsync/null-for-timeout-agent.js`
 - **32x** `Uncaught { message: The value of `typeof Atomics.waitAsync` is "function" Expected SameValue(«"undefined"», «"`
-  - e.g.: `test/built-ins/Atomics/waitAsync/bad-range.js`
+  - e.g.: `test/built-ins/Atomics/waitAsync/not-an-object-throws.js`
 - **22x** `Engine error: StackOverflow`
   - e.g.: `test/language/expressions/tco-pos.js`
 - **16x** `SyntaxError: UnexpectedCharacter`
@@ -135,7 +135,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 43396 (95.1% of those ran)** | FAIL: 2
 - **16x** `Uncaught ReferenceError: await is not defined`
   - e.g.: `test/language/module-code/top-level-await/syntax/block-await-expr-template-literal.js`
 - **12x** `async incomplete: Uncaught { message: The value of `typeof Atomics.waitAsync` is "function" Expected SameValue`
-  - e.g.: `test/built-ins/Atomics/waitAsync/false-for-timeout.js`
+  - e.g.: `test/built-ins/Atomics/waitAsync/object-for-timeout.js`
 - **11x** `Uncaught { message: Expected SameValue(«N», «N») to be true }`
   - e.g.: `test/language/statements/let/syntax/let-closure-inside-condition.js`
 - **10x** `Uncaught { message: Expected a RangeError but got a TypeError }`
@@ -144,12 +144,6 @@ Total: 47381 tests | ran: 45639 | **PASS: 43396 (95.1% of those ran)** | FAIL: 2
   - e.g.: `test/language/expressions/tagged-template/tco-call.js`
 - **8x** `Uncaught { message: Expected SameValue(«[object Object]», «undefined») to be true }`
   - e.g.: `test/language/module-code/eval-this.js`
-- **7x** `Uncaught { message: Expected a TypeError to be thrown but no exception was thrown at all }`
-  - e.g.: `test/language/statements/class/elements/private-class-field-on-nonextensible-objects.js`
-- **6x** `Uncaught TypeError: iterator.next is not a function`
-  - e.g.: `test/language/expressions/assignment/dstr/array-elem-iter-rtrn-close-err.js`
-- **6x** `Uncaught TypeError: This operation is not supported by this engine yet`
-  - e.g.: `test/language/expressions/does-not-equals/bigint-and-incomparable-primitive.js`
 - **6x** `Uncaught { message: Expected a RangeError to be thrown but no exception was thrown at all }`
   - e.g.: `test/built-ins/ArrayBuffer/options-maxbytelength-diminuitive.js`
 - **6x** `Uncaught TypeError: Cannot convert undefined or null to object`
@@ -158,10 +152,16 @@ Total: 47381 tests | ran: 45639 | **PASS: 43396 (95.1% of those ran)** | FAIL: 2
   - e.g.: `test/built-ins/TypedArray/prototype/filter/speciesctor-destination-resizable.js`
 - **6x** `Uncaught RangeError: Offset is outside the bounds of the buffer (Testing with BigIntNArray and makePassthrough`
   - e.g.: `test/built-ins/TypedArray/prototype/filter/BigInt/speciesctor-destination-resizable.js`
-- **5x** `Uncaught { message: Expected true but got false }`
-  - e.g.: `test/built-ins/ArrayBuffer/prototype/resize/coerced-new-length-detach.js`
+- **5x** `Uncaught { message: Expected a TypeError to be thrown but no exception was thrown at all }`
+  - e.g.: `test/language/statements/class/elements/private-class-field-on-nonextensible-objects.js`
 - **4x** `Uncaught { message: The result of (NxfffffffffffffNfffffffffffffffffffffffffffffffffffffffffffffffffffffffffff`
   - e.g.: `test/language/expressions/does-not-equals/bigint-and-number-extremes.js`
+- **4x** `Uncaught { message: Expected true but got false }`
+  - e.g.: `test/built-ins/ArrayBuffer/prototype/resize/coerced-new-length-detach.js`
+- **4x** `Uncaught { message: dest.resizable Expected SameValue(«false», «true») to be true }`
+  - e.g.: `test/built-ins/ArrayBuffer/prototype/transfer/from-resizable-to-larger.js`
+- **4x** `async incomplete: Uncaught ReferenceError: ShadowRealm is not defined`
+  - e.g.: `test/built-ins/ShadowRealm/prototype/importValue/import-value.js`
 
 ## Top features present in FAILs
 
@@ -173,20 +173,20 @@ Total: 47381 tests | ran: 45639 | **PASS: 43396 (95.1% of those ran)** | FAIL: 2
 - 173x SharedArrayBuffer
 - 168x Atomics
 - 154x import-defer
-- 134x BigInt
+- 132x BigInt
 - 119x explicit-resource-management
 - 107x arrow-function
 - 101x Atomics.waitAsync
 - 98x source-phase-imports
-- 93x Symbol
-- 89x Reflect
-- 84x class
+- 90x Symbol
+- 87x Reflect
 - 81x import-attributes
 - 72x ArrayBuffer
 - 70x regexp-modifiers
 - 65x async-iteration
 - 64x ShadowRealm
+- 63x class
 - 51x async-functions
-- 47x Proxy
+- 42x Proxy
 - 41x source-phase-imports-module-source
-- 33x Symbol.toPrimitive
+- 31x tail-call-optimization

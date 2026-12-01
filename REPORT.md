@@ -1,6 +1,6 @@
 # Test262 — z-* engine divergence report
 
-Total: 47381 tests | ran: 45639 | **PASS: 43463 (95.2% of those ran)** | FAIL: 2176 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
+Total: 47381 tests | ran: 45639 | **PASS: 43492 (95.3% of those ran)** | FAIL: 2147 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
 
 
 ## Pass rate by area
@@ -9,8 +9,8 @@ Total: 47381 tests | ran: 45639 | **PASS: 43463 (95.2% of those ran)** | FAIL: 2
 |---|---|---|---|---|---|---|
 | test/built-ins/AbstractModuleSource | 0 | 8 | 0 | 0 | 0 | 0.0% |
 | test/built-ins/AggregateError | 24 | 1 | 0 | 0 | 0 | 96.0% |
-| test/built-ins/Array | 2950 | 95 | 0 | 0 | 36 | 96.9% |
-| test/built-ins/ArrayBuffer | 183 | 38 | 0 | 0 | 0 | 82.8% |
+| test/built-ins/Array | 2951 | 94 | 0 | 0 | 36 | 96.9% |
+| test/built-ins/ArrayBuffer | 184 | 37 | 0 | 0 | 0 | 83.3% |
 | test/built-ins/ArrayIteratorPrototype | 19 | 0 | 0 | 0 | 8 | 100.0% |
 | test/built-ins/AsyncDisposableStack | 103 | 1 | 0 | 0 | 0 | 99.0% |
 | test/built-ins/AsyncFromSyncIteratorPrototype | 38 | 0 | 0 | 0 | 0 | 100.0% |
@@ -51,7 +51,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 43463 (95.2% of those ran)** | FAIL: 2
 | test/built-ins/String | 1217 | 3 | 0 | 0 | 3 | 99.8% |
 | test/built-ins/StringIteratorPrototype | 7 | 0 | 0 | 0 | 0 | 100.0% |
 | test/built-ins/SuppressedError | 21 | 1 | 0 | 0 | 0 | 95.5% |
-| test/built-ins/Symbol | 78 | 18 | 0 | 0 | 2 | 81.2% |
+| test/built-ins/Symbol | 79 | 17 | 0 | 0 | 2 | 82.3% |
 | test/built-ins/Temporal | 4603 | 0 | 0 | 0 | 0 | 100.0% |
 | test/built-ins/ThrowTypeError | 13 | 1 | 0 | 0 | 0 | 92.9% |
 | test/built-ins/TypedArray | 1239 | 199 | 0 | 0 | 8 | 86.2% |
@@ -80,7 +80,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 43463 (95.2% of those ran)** | FAIL: 2
 | test/language/directive-prologue | 5 | 0 | 0 | 0 | 57 | 100.0% |
 | test/language/eval-code | 126 | 1 | 0 | 0 | 220 | 99.2% |
 | test/language/export | 3 | 0 | 0 | 0 | 0 | 100.0% |
-| test/language/expressions | 9860 | 654 | 0 | 0 | 588 | 93.8% |
+| test/language/expressions | 9874 | 640 | 0 | 0 | 588 | 93.9% |
 | test/language/function-code | 108 | 0 | 0 | 0 | 109 | 100.0% |
 | test/language/future-reserved-words | 48 | 0 | 0 | 0 | 7 | 100.0% |
 | test/language/global-code | 37 | 0 | 0 | 0 | 5 | 100.0% |
@@ -96,7 +96,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 43463 (95.2% of those ran)** | FAIL: 2
 | test/language/rest-parameters | 11 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/source-text | 1 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/statementList | 80 | 0 | 0 | 0 | 0 | 100.0% |
-| test/language/statements | 8696 | 169 | 0 | 0 | 472 | 98.1% |
+| test/language/statements | 8708 | 157 | 0 | 0 | 472 | 98.2% |
 | test/language/types | 102 | 2 | 0 | 0 | 9 | 98.1% |
 | test/language/white-space | 67 | 0 | 0 | 0 | 0 | 100.0% |
 
@@ -105,7 +105,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 43463 (95.2% of those ran)** | FAIL: 2
 - **467x** `async incomplete: SyntaxError: UnexpectedToken`
   - e.g.: `test/language/expressions/class/cpn-class-expr-accessors-computed-property-name-from-await-expression.js`
 - **322x** `SyntaxError: UnexpectedToken`
-  - e.g.: `test/language/expressions/dynamic-import/always-create-new-promise.js`
+  - e.g.: `test/language/expressions/dynamic-import/returns-promise.js`
 - **172x** `Uncaught TypeError: createRealm is not a function`
   - e.g.: `test/language/eval-code/indirect/realm.js`
 - **142x** `SyntaxError: MissingSemicolon`
@@ -115,19 +115,19 @@ Total: 47381 tests | ran: 45639 | **PASS: 43463 (95.2% of those ran)** | FAIL: 2
 - **79x** `Uncaught TypeError: undefined is not a function`
   - e.g.: `test/language/expressions/class/private-getter-brand-check-multiple-evaluations-of-class-realm-function-ctor.js`
 - **76x** `Uncaught { message: implements ArrayBuffer.prototype.resize Expected SameValue(«"undefined"», «"function"») to`
-  - e.g.: `test/built-ins/DataView/prototype/getFloat16/resizable-buffer.js`
+  - e.g.: `test/built-ins/DataView/prototype/getBigInt64/resizable-buffer.js`
 - **67x** `Uncaught { message: Expected SameValue(«"undefined"», «"function"») to be true }`
   - e.g.: `test/built-ins/AbstractModuleSource/length.js`
 - **59x** `Uncaught TypeError: Cannot read properties of undefined (reading '…')`
-  - e.g.: `test/built-ins/Atomics/notify/count-defaults-to-infinity-missing.js`
+  - e.g.: `test/built-ins/Atomics/notify/notify-all-on-loc.js`
 - **57x** `Uncaught ReferenceError: ShadowRealm is not defined`
   - e.g.: `test/built-ins/ShadowRealm/extensibility.js`
 - **54x** `async incomplete: SyntaxError: MissingSemicolon`
   - e.g.: `test/language/import/import-attributes/json-idempotency.js`
 - **53x** `async incomplete: Uncaught TypeError: Cannot read properties of undefined (reading '…')`
-  - e.g.: `test/built-ins/Atomics/waitAsync/null-for-timeout-agent.js`
+  - e.g.: `test/built-ins/Atomics/waitAsync/false-for-timeout-agent.js`
 - **32x** `Uncaught { message: The value of `typeof Atomics.waitAsync` is "function" Expected SameValue(«"undefined"», «"`
-  - e.g.: `test/built-ins/Atomics/waitAsync/not-an-object-throws.js`
+  - e.g.: `test/built-ins/Atomics/waitAsync/bad-range.js`
 - **22x** `Engine error: StackOverflow`
   - e.g.: `test/language/expressions/tco-pos.js`
 - **16x** `SyntaxError: UnexpectedCharacter`
@@ -135,9 +135,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 43463 (95.2% of those ran)** | FAIL: 2
 - **16x** `Uncaught ReferenceError: await is not defined`
   - e.g.: `test/language/module-code/top-level-await/syntax/block-await-expr-template-literal.js`
 - **12x** `async incomplete: Uncaught { message: The value of `typeof Atomics.waitAsync` is "function" Expected SameValue`
-  - e.g.: `test/built-ins/Atomics/waitAsync/object-for-timeout.js`
-- **11x** `Uncaught { message: Expected SameValue(«N», «N») to be true }`
-  - e.g.: `test/language/statements/let/syntax/let-closure-inside-condition.js`
+  - e.g.: `test/built-ins/Atomics/waitAsync/false-for-timeout.js`
 - **10x** `Uncaught { message: Expected a RangeError but got a TypeError }`
   - e.g.: `test/built-ins/ArrayBuffer/prototype/resize/new-length-excessive.js`
 - **8x** `Uncaught RangeError: Maximum call stack size exceeded`
@@ -148,20 +146,22 @@ Total: 47381 tests | ran: 45639 | **PASS: 43463 (95.2% of those ran)** | FAIL: 2
   - e.g.: `test/built-ins/ArrayBuffer/options-maxbytelength-diminuitive.js`
 - **6x** `Uncaught TypeError: Cannot convert undefined or null to object`
   - e.g.: `test/built-ins/ArrayBuffer/prototype/resize/length.js`
+- **6x** `Uncaught { message: Expected SameValue(«N», «N») to be true }`
+  - e.g.: `test/built-ins/ArrayBuffer/prototype/resize/new-length-non-number.js`
 - **6x** `Uncaught RangeError: Offset is outside the bounds of the buffer (Testing with FloatNArray and makePassthrough.`
   - e.g.: `test/built-ins/TypedArray/prototype/filter/speciesctor-destination-resizable.js`
 - **6x** `Uncaught RangeError: Offset is outside the bounds of the buffer (Testing with BigIntNArray and makePassthrough`
   - e.g.: `test/built-ins/TypedArray/prototype/filter/BigInt/speciesctor-destination-resizable.js`
-- **5x** `Uncaught { message: Expected a TypeError to be thrown but no exception was thrown at all }`
-  - e.g.: `test/language/statements/class/elements/private-class-field-on-nonextensible-objects.js`
-- **4x** `Uncaught { message: The result of (NxfffffffffffffNfffffffffffffffffffffffffffffffffffffffffffffffffffffffffff`
-  - e.g.: `test/language/expressions/does-not-equals/bigint-and-number-extremes.js`
-- **4x** `Uncaught { message: Expected true but got false }`
-  - e.g.: `test/built-ins/ArrayBuffer/prototype/resize/coerced-new-length-detach.js`
 - **4x** `Uncaught { message: dest.resizable Expected SameValue(«false», «true») to be true }`
   - e.g.: `test/built-ins/ArrayBuffer/prototype/transfer/from-resizable-to-larger.js`
 - **4x** `async incomplete: Uncaught ReferenceError: ShadowRealm is not defined`
   - e.g.: `test/built-ins/ShadowRealm/prototype/importValue/import-value.js`
+- **4x** `Uncaught TypeError: resize is not a function (Testing with FloatNArray and makePassthrough.)`
+  - e.g.: `test/built-ins/TypedArray/prototype/includes/search-undefined-after-shrinking-buffer-index-is-oob.js`
+- **3x** `Uncaught { message: Expected a TypeError to be thrown but no exception was thrown at all }`
+  - e.g.: `test/built-ins/ArrayBuffer/options-maxbytelength-object.js`
+- **3x** `Uncaught { message: Expected SameValue(«false», «true») to be true }`
+  - e.g.: `test/built-ins/ArrayBuffer/prototype/resizable/detached-buffer.js`
 
 ## Top features present in FAILs
 
@@ -173,13 +173,13 @@ Total: 47381 tests | ran: 45639 | **PASS: 43463 (95.2% of those ran)** | FAIL: 2
 - 173x SharedArrayBuffer
 - 168x Atomics
 - 154x import-defer
-- 132x BigInt
+- 119x BigInt
 - 119x explicit-resource-management
 - 107x arrow-function
 - 101x Atomics.waitAsync
 - 98x source-phase-imports
-- 90x Symbol
 - 87x Reflect
+- 86x Symbol
 - 81x import-attributes
 - 72x ArrayBuffer
 - 70x regexp-modifiers

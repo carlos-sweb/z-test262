@@ -1,6 +1,6 @@
 # Test262 — z-* engine divergence report
 
-Total: 47381 tests | ran: 45639 | **PASS: 43492 (95.3% of those ran)** | FAIL: 2147 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
+Total: 47381 tests | ran: 45639 | **PASS: 43501 (95.3% of those ran)** | FAIL: 2138 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
 
 
 ## Pass rate by area
@@ -18,7 +18,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 43492 (95.3% of those ran)** | FAIL: 2
 | test/built-ins/AsyncGeneratorFunction | 21 | 2 | 0 | 0 | 0 | 91.3% |
 | test/built-ins/AsyncGeneratorPrototype | 48 | 0 | 0 | 0 | 0 | 100.0% |
 | test/built-ins/AsyncIteratorPrototype | 13 | 0 | 0 | 0 | 0 | 100.0% |
-| test/built-ins/Atomics | 219 | 168 | 0 | 0 | 2 | 56.6% |
+| test/built-ins/Atomics | 223 | 164 | 0 | 0 | 2 | 57.6% |
 | test/built-ins/BigInt | 76 | 1 | 0 | 0 | 0 | 98.7% |
 | test/built-ins/Boolean | 50 | 1 | 0 | 0 | 0 | 98.0% |
 | test/built-ins/DataView | 529 | 32 | 0 | 0 | 0 | 94.3% |
@@ -96,7 +96,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 43492 (95.3% of those ran)** | FAIL: 2
 | test/language/rest-parameters | 11 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/source-text | 1 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/statementList | 80 | 0 | 0 | 0 | 0 | 100.0% |
-| test/language/statements | 8708 | 157 | 0 | 0 | 472 | 98.2% |
+| test/language/statements | 8713 | 152 | 0 | 0 | 472 | 98.3% |
 | test/language/types | 102 | 2 | 0 | 0 | 9 | 98.1% |
 | test/language/white-space | 67 | 0 | 0 | 0 | 0 | 100.0% |
 
@@ -105,7 +105,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 43492 (95.3% of those ran)** | FAIL: 2
 - **467x** `async incomplete: SyntaxError: UnexpectedToken`
   - e.g.: `test/language/expressions/class/cpn-class-expr-accessors-computed-property-name-from-await-expression.js`
 - **322x** `SyntaxError: UnexpectedToken`
-  - e.g.: `test/language/expressions/dynamic-import/returns-promise.js`
+  - e.g.: `test/language/expressions/dynamic-import/always-create-new-promise.js`
 - **172x** `Uncaught TypeError: createRealm is not a function`
   - e.g.: `test/language/eval-code/indirect/realm.js`
 - **142x** `SyntaxError: MissingSemicolon`
@@ -119,7 +119,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 43492 (95.3% of those ran)** | FAIL: 2
 - **67x** `Uncaught { message: Expected SameValue(«"undefined"», «"function"») to be true }`
   - e.g.: `test/built-ins/AbstractModuleSource/length.js`
 - **59x** `Uncaught TypeError: Cannot read properties of undefined (reading '…')`
-  - e.g.: `test/built-ins/Atomics/notify/notify-all-on-loc.js`
+  - e.g.: `test/built-ins/Atomics/notify/count-defaults-to-infinity-missing.js`
 - **57x** `Uncaught ReferenceError: ShadowRealm is not defined`
   - e.g.: `test/built-ins/ShadowRealm/extensibility.js`
 - **54x** `async incomplete: SyntaxError: MissingSemicolon`
@@ -144,10 +144,10 @@ Total: 47381 tests | ran: 45639 | **PASS: 43492 (95.3% of those ran)** | FAIL: 2
   - e.g.: `test/language/module-code/eval-this.js`
 - **6x** `Uncaught { message: Expected a RangeError to be thrown but no exception was thrown at all }`
   - e.g.: `test/built-ins/ArrayBuffer/options-maxbytelength-diminuitive.js`
+- **6x** `Uncaught { message: Expected SameValue(«N», «N») to be true }`
+  - e.g.: `test/built-ins/ArrayBuffer/prototype/maxByteLength/return-maxbytelength-resizable.js`
 - **6x** `Uncaught TypeError: Cannot convert undefined or null to object`
   - e.g.: `test/built-ins/ArrayBuffer/prototype/resize/length.js`
-- **6x** `Uncaught { message: Expected SameValue(«N», «N») to be true }`
-  - e.g.: `test/built-ins/ArrayBuffer/prototype/resize/new-length-non-number.js`
 - **6x** `Uncaught RangeError: Offset is outside the bounds of the buffer (Testing with FloatNArray and makePassthrough.`
   - e.g.: `test/built-ins/TypedArray/prototype/filter/speciesctor-destination-resizable.js`
 - **6x** `Uncaught RangeError: Offset is outside the bounds of the buffer (Testing with BigIntNArray and makePassthrough`
@@ -167,25 +167,25 @@ Total: 47381 tests | ran: 45639 | **PASS: 43492 (95.3% of those ran)** | FAIL: 2
 
 - 604x dynamic-import
 - 387x resizable-arraybuffer
-- 300x TypedArray
+- 296x TypedArray
 - 258x top-level-await
 - 175x cross-realm
-- 173x SharedArrayBuffer
-- 168x Atomics
+- 171x SharedArrayBuffer
+- 164x Atomics
 - 154x import-defer
-- 119x BigInt
 - 119x explicit-resource-management
+- 117x BigInt
 - 107x arrow-function
 - 101x Atomics.waitAsync
 - 98x source-phase-imports
 - 87x Reflect
-- 86x Symbol
+- 84x Symbol
 - 81x import-attributes
-- 72x ArrayBuffer
 - 70x regexp-modifiers
-- 65x async-iteration
+- 68x ArrayBuffer
 - 64x ShadowRealm
 - 63x class
+- 60x async-iteration
 - 51x async-functions
 - 42x Proxy
 - 41x source-phase-imports-module-source

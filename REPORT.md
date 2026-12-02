@@ -1,6 +1,6 @@
 # Test262 — z-* engine divergence report
 
-Total: 47381 tests | ran: 45639 | **PASS: 43887 (96.2% of those ran)** | FAIL: 1752 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
+Total: 47381 tests | ran: 45639 | **PASS: 43996 (96.4% of those ran)** | FAIL: 1643 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
 
 
 ## Pass rate by area
@@ -96,38 +96,38 @@ Total: 47381 tests | ran: 45639 | **PASS: 43887 (96.2% of those ran)** | FAIL: 1
 | test/language/rest-parameters | 11 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/source-text | 1 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/statementList | 80 | 0 | 0 | 0 | 0 | 100.0% |
-| test/language/statements | 8717 | 148 | 0 | 0 | 472 | 98.3% |
+| test/language/statements | 8826 | 39 | 0 | 0 | 472 | 99.6% |
 | test/language/types | 102 | 2 | 0 | 0 | 9 | 98.1% |
 | test/language/white-space | 67 | 0 | 0 | 0 | 0 | 100.0% |
 
 ## Top FAIL causes (normalized message)
 
-- **467x** `async incomplete: SyntaxError: UnexpectedToken`
+- **441x** `async incomplete: SyntaxError: UnexpectedToken`
   - e.g.: `test/language/expressions/class/cpn-class-expr-accessors-computed-property-name-from-await-expression.js`
-- **322x** `SyntaxError: UnexpectedToken`
+- **311x** `SyntaxError: UnexpectedToken`
   - e.g.: `test/language/expressions/dynamic-import/always-create-new-promise.js`
 - **172x** `Uncaught TypeError: createRealm is not a function`
   - e.g.: `test/language/eval-code/indirect/realm.js`
-- **142x** `SyntaxError: MissingSemicolon`
+- **109x** `SyntaxError: MissingSemicolon`
   - e.g.: `test/language/import/import-attributes/json-extensibility-array.js`
 - **59x** `Uncaught TypeError: Cannot read properties of undefined (reading '…')`
-  - e.g.: `test/built-ins/Atomics/notify/count-defaults-to-infinity-missing.js`
+  - e.g.: `test/built-ins/Atomics/notify/notify-all-on-loc.js`
 - **57x** `Uncaught ReferenceError: ShadowRealm is not defined`
   - e.g.: `test/built-ins/ShadowRealm/extensibility.js`
-- **54x** `async incomplete: SyntaxError: MissingSemicolon`
-  - e.g.: `test/language/import/import-attributes/json-idempotency.js`
 - **53x** `async incomplete: Uncaught TypeError: Cannot read properties of undefined (reading '…')`
-  - e.g.: `test/built-ins/Atomics/waitAsync/null-for-timeout-agent.js`
+  - e.g.: `test/built-ins/Atomics/waitAsync/false-for-timeout-agent.js`
 - **32x** `Uncaught { message: The value of `typeof Atomics.waitAsync` is "function" Expected SameValue(«"undefined"», «"`
-  - e.g.: `test/built-ins/Atomics/waitAsync/not-an-object-throws.js`
+  - e.g.: `test/built-ins/Atomics/waitAsync/bad-range.js`
 - **22x** `Engine error: StackOverflow`
   - e.g.: `test/language/expressions/tco-pos.js`
 - **16x** `SyntaxError: UnexpectedCharacter`
   - e.g.: `test/language/expressions/class/decorator/syntax/class-valid/decorator-member-expr-private-identifier.js`
+- **16x** `async incomplete: SyntaxError: MissingSemicolon`
+  - e.g.: `test/language/import/import-attributes/json-idempotency.js`
 - **16x** `Uncaught ReferenceError: await is not defined`
   - e.g.: `test/language/module-code/top-level-await/syntax/block-await-expr-template-literal.js`
 - **12x** `async incomplete: Uncaught { message: The value of `typeof Atomics.waitAsync` is "function" Expected SameValue`
-  - e.g.: `test/built-ins/Atomics/waitAsync/object-for-timeout.js`
+  - e.g.: `test/built-ins/Atomics/waitAsync/false-for-timeout.js`
 - **8x** `Uncaught RangeError: Maximum call stack size exceeded`
   - e.g.: `test/language/expressions/tagged-template/tco-call.js`
 - **8x** `Uncaught { message: Expected SameValue(«[object Object]», «undefined») to be true }`
@@ -172,7 +172,6 @@ Total: 47381 tests | ran: 45639 | **PASS: 43887 (96.2% of those ran)** | FAIL: 1
 - 160x Atomics
 - 154x import-defer
 - 148x SharedArrayBuffer
-- 119x explicit-resource-management
 - 101x Atomics.waitAsync
 - 98x source-phase-imports
 - 83x Reflect
@@ -182,7 +181,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 43887 (96.2% of those ran)** | FAIL: 1
 - 73x arrow-function
 - 70x regexp-modifiers
 - 64x ShadowRealm
-- 63x class
+- 61x class
 - 60x async-iteration
 - 51x async-functions
 - 42x Proxy
@@ -190,3 +189,4 @@ Total: 47381 tests | ran: 45639 | **PASS: 43887 (96.2% of those ran)** | FAIL: 1
 - 31x tail-call-optimization
 - 30x computed-property-names
 - 30x Symbol.toPrimitive
+- 27x Symbol.toStringTag

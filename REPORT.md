@@ -1,6 +1,6 @@
 # Test262 — z-* engine divergence report
 
-Total: 47381 tests | ran: 45639 | **PASS: 43996 (96.4% of those ran)** | FAIL: 1643 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
+Total: 47381 tests | ran: 45639 | **PASS: 44156 (96.8% of those ran)** | FAIL: 1483 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
 
 
 ## Pass rate by area
@@ -18,7 +18,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 43996 (96.4% of those ran)** | FAIL: 1
 | test/built-ins/AsyncGeneratorFunction | 21 | 2 | 0 | 0 | 0 | 91.3% |
 | test/built-ins/AsyncGeneratorPrototype | 48 | 0 | 0 | 0 | 0 | 100.0% |
 | test/built-ins/AsyncIteratorPrototype | 13 | 0 | 0 | 0 | 0 | 100.0% |
-| test/built-ins/Atomics | 227 | 160 | 0 | 0 | 2 | 58.7% |
+| test/built-ins/Atomics | 387 | 0 | 0 | 0 | 2 | 100.0% |
 | test/built-ins/BigInt | 76 | 1 | 0 | 0 | 0 | 98.7% |
 | test/built-ins/Boolean | 50 | 1 | 0 | 0 | 0 | 98.0% |
 | test/built-ins/DataView | 559 | 2 | 0 | 0 | 0 | 99.6% |
@@ -110,14 +110,8 @@ Total: 47381 tests | ran: 45639 | **PASS: 43996 (96.4% of those ran)** | FAIL: 1
   - e.g.: `test/language/eval-code/indirect/realm.js`
 - **109x** `SyntaxError: MissingSemicolon`
   - e.g.: `test/language/import/import-attributes/json-extensibility-array.js`
-- **59x** `Uncaught TypeError: Cannot read properties of undefined (reading '…')`
-  - e.g.: `test/built-ins/Atomics/notify/notify-all-on-loc.js`
 - **57x** `Uncaught ReferenceError: ShadowRealm is not defined`
   - e.g.: `test/built-ins/ShadowRealm/extensibility.js`
-- **53x** `async incomplete: Uncaught TypeError: Cannot read properties of undefined (reading '…')`
-  - e.g.: `test/built-ins/Atomics/waitAsync/false-for-timeout-agent.js`
-- **32x** `Uncaught { message: The value of `typeof Atomics.waitAsync` is "function" Expected SameValue(«"undefined"», «"`
-  - e.g.: `test/built-ins/Atomics/waitAsync/bad-range.js`
 - **22x** `Engine error: StackOverflow`
   - e.g.: `test/language/expressions/tco-pos.js`
 - **16x** `SyntaxError: UnexpectedCharacter`
@@ -126,8 +120,6 @@ Total: 47381 tests | ran: 45639 | **PASS: 43996 (96.4% of those ran)** | FAIL: 1
   - e.g.: `test/language/import/import-attributes/json-idempotency.js`
 - **16x** `Uncaught ReferenceError: await is not defined`
   - e.g.: `test/language/module-code/top-level-await/syntax/block-await-expr-template-literal.js`
-- **12x** `async incomplete: Uncaught { message: The value of `typeof Atomics.waitAsync` is "function" Expected SameValue`
-  - e.g.: `test/built-ins/Atomics/waitAsync/false-for-timeout.js`
 - **8x** `Uncaught RangeError: Maximum call stack size exceeded`
   - e.g.: `test/language/expressions/tagged-template/tco-call.js`
 - **8x** `Uncaught { message: Expected SameValue(«[object Object]», «undefined») to be true }`
@@ -146,8 +138,6 @@ Total: 47381 tests | ran: 45639 | **PASS: 43996 (96.4% of those ran)** | FAIL: 1
   - e.g.: `test/built-ins/RegExp/regexp-modifiers/remove-ignoreCase-does-not-affect-ignoreCase-property.js`
 - **2x** `SyntaxError: InvalidUnicodeEscape`
   - e.g.: `test/language/identifiers/part-unicode-15.1.0-class-escaped.js`
-- **2x** `Uncaught TypeError: Cannot convert undefined or null to object`
-  - e.g.: `test/built-ins/Atomics/waitAsync/length.js`
 - **2x** `Uncaught { message: Conforms to NativeFunction Syntax: "function\n// a\nf\n// b\n(\n// c\nx\n// d\n,\n// e\ny\`
   - e.g.: `test/built-ins/Function/prototype/toString/line-terminator-normalisation-CR-LF.js`
 - **2x** `Uncaught SyntaxError: Invalid regular expression: /(?s:^.$)/`
@@ -162,31 +152,41 @@ Total: 47381 tests | ran: 45639 | **PASS: 43996 (96.4% of those ran)** | FAIL: 1
   - e.g.: `test/language/expressions/dynamic-import/usage-from-eval.js`
 - **1x** `SyntaxError: InvalidExponentiationOperand`
   - e.g.: `test/language/expressions/exponentiation/exp-operator-precedence-update-expression-semantics.js`
+- **1x** `Uncaught { message: Expected SameValue(«null», «null») to be false }`
+  - e.g.: `test/language/expressions/in/private-field-rhs-non-object.js`
+- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmpukirNyNv.js`
+  - e.g.: `test/language/import/import-defer/deferred-namespace-object/exotic-object-behavior.js`
+- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmprrqNuNk.js`
+  - e.g.: `test/language/import/import-defer/deferred-namespace-object/reexport-deferred-ns-evaluation.js`
+- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmplqNdNfnN.js`
+  - e.g.: `test/language/import/import-defer/deferred-namespace-object/to-string-tag.js`
+- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmpiNytqfNm.js`
+  - e.g.: `test/language/import/import-defer/errors/get-self-while-evaluating.js`
 
 ## Top features present in FAILs
 
 - 604x dynamic-import
 - 258x top-level-await
 - 175x cross-realm
-- 173x TypedArray
-- 160x Atomics
 - 154x import-defer
-- 148x SharedArrayBuffer
-- 101x Atomics.waitAsync
 - 98x source-phase-imports
 - 83x Reflect
-- 82x Symbol
 - 81x import-attributes
-- 76x BigInt
-- 73x arrow-function
 - 70x regexp-modifiers
 - 64x ShadowRealm
 - 61x class
 - 60x async-iteration
-- 51x async-functions
+- 48x Symbol
 - 42x Proxy
 - 41x source-phase-imports-module-source
 - 31x tail-call-optimization
-- 30x computed-property-names
-- 30x Symbol.toPrimitive
 - 27x Symbol.toStringTag
+- 24x TypedArray
+- 18x BigInt
+- 15x export-star-as-namespace-from-module
+- 14x decorators
+- 13x generators
+- 12x json-modules
+- 12x Symbol.species
+- 12x align-detached-buffer-semantics-with-web-reality
+- 10x explicit-resource-management

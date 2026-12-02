@@ -23,25 +23,25 @@ The suite is cloned separately (`git clone --depth 1 https://github.com/tc39/tes
 Use the capped ReleaseFast recipe below for measurements comparable to the
 historical baseline; a default Debug binary or an uncapped sweep changes results.
 
-## Current measurement: z-interpreter@31c7c43 (v0.4.19 + Parser Capa 1/2 + Fases 7–8 + JIT J2.5–J3 + Spec Quickwins 1–3 + Temporal 100% + Operación 27 + Fase A Lotes 1–15) / Zig 0.17.0
+## Current measurement: z-interpreter@635a5c7 (v0.4.19 + Parser Capa 1/2 + Fases 7–8 + JIT J2.5–J3 + Spec Quickwins 1–3 + Temporal 100% + Operación 27 + Fase A Lotes 1–15 + Fase B1 RAB/GSAB) / Zig 0.17.0
 
-The **2026-12-01** ReleaseFast sweep uses **z-interpreter** (`31c7c43`), **z-run** (`c3879c5`), and package cascade: **z-parser v0.1.2**, **z-statements v0.2.2**, **z-functions v0.2.2**, **z-array v0.2.1**, **z-object v0.2.1**, **z-buffer v0.1.2**, **z-value v0.1.5**, **z-json v0.1.5**, **z-yaml v0.2.4**, **z-toml v0.2.4**, **z-temporal v0.2.9** (`913675a`), and **z-regex v0.9.1**.
+The **2026-12-02** ReleaseFast sweep uses **z-interpreter** (`635a5c7`), **z-run** (`0795cb4`), and package cascade: **z-parser v0.1.2**, **z-statements v0.2.2**, **z-functions v0.2.2**, **z-array v0.2.1**, **z-object v0.2.1**, **z-buffer v0.2.0**, **z-value v0.1.9**, **z-json v0.1.9**, **z-yaml v0.2.8**, **z-toml v0.2.8**, **z-temporal v0.2.9** (`913675a`), and **z-regex v0.9.1**.
 Test262 checkout: `9e61c12835c5e4a3bdba93850427e6742c4f64c4`.
-Scope: `test/language test/built-ins`, 4 workers, 5-second timeout and a
+Scope: `test/language test/built-ins`, 3–4 workers, 5-second timeout and a
 2 GiB per-process address-space cap. The runner is unchanged and has no
 separately selectable UTF-16/WTF-8 modes.
 
 | Result | Count |
 |---|---:|
-| PASS | 43,501 |
-| FAIL | 2,138 |
+| PASS | 43,887 |
+| FAIL | 1,752 |
 | CRASH | 0 |
 | TIMEOUT | 0 |
 | SKIP | 1,742 |
 | Total | 47,381 |
 | Executed | 45,639 |
 
-Pass rate: **95.32% of executed tests** (43,501 / 45,639; **95.3%** in `REPORT.md`, up +9 PASS from `14f3c8f` / +480 PASS from `1813ebe` / +1,460 PASS from `v0.4.19`, 0 regressions). Key consolidation milestones across this progression:
+Pass rate: **96.16% of executed tests** (43,887 / 45,639; **96.2%** in `REPORT.md`, up +386 PASS from `31c7c43` / +866 PASS from `1813ebe` / +1,846 PASS from `v0.4.19`, 0 regressions). Key consolidation milestones across this progression:
 - **Bytecode VM**: JSValue 16B execution loop (fib 1.02s vs tree-walker 6.3s).
 - **Temporal 100.0% absolute**: 4,603 PASS / 0 FAIL in `test/built-ins/Temporal/` (4,611 / 4,611 including the 8 `Date.prototype.toTemporalInstant` tests; zero failures remaining).
 - **Object & Array conformance**: E3/E4 conformance consolidated with zero generic array regressions.
@@ -76,15 +76,16 @@ Pass rate: **95.32% of executed tests** (43,501 / 45,639; **95.3%** in `REPORT.m
 - **Fase A Micro-Lotes 11–13 (`z-interpreter@b34a9dd`, 43,463 PASS / 95.23% [95.2% en REPORT.md], `TIMEOUT=0`, 0 CRASH)**: Cierre de **100.0% [52/52]** en `language/comments` (+1 PASS: hashbang `#!` antes de `"use strict"`) y **100.0% [37/37]** en `language/global-code` (+1 PASS: error temprano de nombres privados fuera de clase a nivel de programa/módulo), `built-ins/Array` sube de 96.6% a **96.9% [2,950/3,045]** (+10 PASS: `arguments.length` propio en `every`/`some`/`forEach`/`reduce`/`indexOf`/`lastIndexOf` y lectura VM, `Reflect.set(arr, "length", v)` vía `arraySetLengthDesc`, `Array.prototype.sort` con tamaño excesivo `RangeError` eliminando el último `TIMEOUT` del motor, `Array.isArray` sobre Proxy revocado en llamadas directas), `built-ins/String` sube de 99.7% a **99.8% [1,217/1,220]** (+1 PASS: `String.prototype.split` con `limit` coercionado antes de `ToString(separator)`), `built-ins/Symbol` sube de 80.2% a **81.2% [78/96]** (+1 PASS: `Symbol.prototype[Symbol.toPrimitive]` redefinido a `null`/`undefined` cae a `OrdinaryToPrimitive`), `built-ins/Proxy` sube de 87.0% a **87.3% [262/300]** (+1 PASS), `language/statements` sube de 97.8% a **98.1% [8,696/8,865]** (+28 PASS: `ClassElementEvaluation` con claves computadas estáticas/no-estáticas intercaladas en orden de código fuente, `PrivateElementFind` en jerarquías con `Proxy` o prototipos mutados, `Contains` error temprano de `eval` con `super`/`arguments` en inicializadores de campos de clase, `NamedEvaluation` de clases anónimas con `static name`, `yield*` y `for-of` `IteratorClose` preservando excepciones de `.return()` y validando `IsObject`), y `language/expressions` sube de 93.6% a **93.8% [9,860/10,514]** (+24 PASS: `optional-chaining` preservando `this` y `super.method?.()`, `ToObject(base)` antes de `ToPropertyKey(key)` en `base[key]` tanto en AST como en Bytecode VM, `==`/`!=` con `Symbol` y `BigInt`, `super` evaluando `GetThisBinding()` antes de la clave de propiedad, y `typeof` sobre Proxy revocado); **+67 PASS** vs `2a817d4` / **+442 PASS** acumulados en Fase A, con **0 CRASH**, **0 TIMEOUT** y **0 regresiones**.
 - **Fase A Micro-Lote 14 (`z-interpreter@14f3c8f`, 43,492 PASS / 95.30% [95.3% en REPORT.md], `TIMEOUT=0`, 0 CRASH)**: `language/expressions` sube de 93.8% a **93.9% [9,874/10,514]** (+14 PASS: comparación exacta IEEE-754 `BigInt` vs `Number` en valores extremos `==`/`!=`/`<`/`<=`/`>`/`>=`, comparación relacional/igualdad `BigInt` vs `String` vía `StringToBigInt` con strings no convertibles, y `(±1) ** (±Infinity) === NaN`), `language/statements` sube de 98.1% a **98.2% [8,708/8,865]** (+12 PASS: ECMA-262 14.7.4.3 `CreatePerIterationEnvironment` para bucles `for (let ...)` con closures/`eval`, `Symbol` constructable para `class extends Symbol` / `new` `TypeError`, `super.prop` en constructores de clases base con `[[HomeObject]] = C.prototype`, y rechazo `TypeError` al añadir campos/métodos privados sobre objetos no extensibles), `built-ins/Symbol` sube de 81.2% a **82.3% [79/96]** (+1 PASS), `built-ins/ArrayBuffer` sube de 82.8% a **83.3% [184/221]** (+1 PASS: formateo ECMA `NaN`/`Infinity`/`-Infinity` en concatenación de strings de la Bytecode VM), y `built-ins/Array` sube a **96.9% [2,951/3,045]** (+1 PASS: limpiar `construct_target` antes de ejecutar el `executor` en `new Promise`); **+29 PASS** vs `b34a9dd` / **+471 PASS** acumulados en Fase A, con **0 CRASH**, **0 TIMEOUT** y **0 regresiones**.
 - **Fase A Micro-Lote 15 — Techo absoluto en `z-interpreter` (`z-interpreter@31c7c43`, 43,501 PASS / 95.32% [95.3% en REPORT.md], `TIMEOUT=0`, 0 CRASH)**: Cierre de los últimos 9 tests alcanzables dentro de `z-interpreter` (`9/9`, dejando el 100% de los 2,138 FAILs restantes fuera de `z-interpreter` o excluidos por diseño): `built-ins/Atomics` sube de 56.6% a **57.6% [223/387]** (+4 PASS: `Atomics.store` devolviendo `ToIntegerOrInfinity`/`ToBigInt` sin truncar y `requireIntegerTypedArray` validando `buffer.isDetached()` → `TypeError` antes de coercion de `index`/`count`), y `language/statements` sube de 98.2% a **98.3% [8,713/8,865]** (+5 PASS: `Await(expr)` en `return expr;` explícito dentro de `async function*`, `PromiseResolve` leyendo `operand.constructor` en `awaitValue`, `AsyncGeneratorUnwrapYieldResumption` en `yield*` `.return()`, y `AsyncFromSyncIteratorContinuation` con ticks exactos y lookup de `value.constructor` en `for-await-of`); **+9 PASS** vs `14f3c8f` / **+480 PASS** acumulados en Fase A, con **0 CRASH**, **0 TIMEOUT** y **0 regresiones**.
+- **Fase B1 — Resizable ArrayBuffer & Growable SharedArrayBuffer (`z-buffer v0.2.0`, `z-value v0.1.9`, `z-json v0.1.9`, `z-yaml`/`z-toml v0.2.8`, `z-interpreter@635a5c7`, 43,887 PASS / 96.16% [96.2% en REPORT.md], `TIMEOUT=0`, 0 CRASH)**: Cierre de **386/386 (100.0%)** de los tests RAB/GSAB alcanzables (solo 1 test dependiente de `Atomics.waitAsync` permanece fuera): cierre de **100.0% absoluto [1,438/1,438]** en `built-ins/TypedArray` (+199 PASS), **100.0% [3,399/3,400]** en `built-ins/Object` (+4 PASS: `[[PreventExtensions]]` en RAB TypedArrays y `defineProperty` con crecimiento), **100.0% absoluto [18/18]** en `language/destructuring` (+1 PASS), **99.6% [559/561]** en `built-ins/DataView` (+30 PASS: 100% de casos no-`createRealm`), **99.5% [3,029/3,045]** en `built-ins/Array` (+78 PASS: `Array.prototype.*` sobre RAB TypedArrays con resize en callbacks), **99.5% [220/221]** en `built-ins/ArrayBuffer` (+36 PASS: 100% de casos no-`createRealm`, `{ maxByteLength }`, `resize()`, `transfer()` preservando resizability y `sliceToImmutable`), **99.0% [103/104]** en `built-ins/SharedArrayBuffer` (+23 PASS: 100% de casos no-`createRealm`, `grow()`, `growable`, `maxByteLength`), `built-ins/TypedArrayConstructors` sube a **96.7% [698/722]** (+6 PASS), `built-ins/Atomics` sube a **58.7% [227/387]** (+4 PASS), `language/statements` sube a **98.3% [8,717/8,865]** (+4 PASS en `for-of`), y `built-ins/Function` sube a **96.4% [406/421]** (+1 PASS en `apply`); **+386 PASS** vs `31c7c43`, superando el **96.1%+** con **0 CRASH**, **0 TIMEOUT** y **0 regresiones**.
 
 Compared with the October v0.2.0 sweep, zero real PASS regressions reproduced.
 The lookbehind test `test/built-ins/RegExp/named-groups/lookbehind.js` remains a known gap: z-regex v0.9.1 does not support backward lookbehind with captures under `u` (`/(?<=(?<a>\w){3})f/u`).
 
-Input: `/tmp/sweep-31c7c43.jsonl`.
+Input: `/tmp/sweep-635a5c7.jsonl`.
 Regenerate the committed report with:
 
 ```sh
-python3 report.py /tmp/sweep-31c7c43.jsonl > REPORT.md
+python3 report.py /tmp/sweep-635a5c7.jsonl > REPORT.md
 ```
 
 ## Historical measurement: z-interpreter v0.1.0 / Zig 0.17.0

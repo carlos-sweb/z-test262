@@ -2,7 +2,7 @@
 
 Runner for the official [Test262](https://github.com/tc39/test262) TC39 suite against the [z-*](https://github.com/carlos-sweb) engine (via the `z-run` binary). Deliverable of roadmap item 16: the objective conformance metric and the divergence report that guides Stage D.
 
-- `runner.py` — no dependencies: parses the YAML frontmatter via regex (negative/flags/features/includes), composes harness+test, one fresh `z-run` process per test under `timeout`, classifies PASS/FAIL/CRASH/TIMEOUT/SKIP (`noStrict` tests are skipped: the engine is always-strict by design), emits JSONL in parallel.
+- `runner.py` — no dependencies: parses the YAML frontmatter via regex (negative/flags/features/includes), caches composed harness files and passes them via `--preload`, runs each test file directly from its real directory (`--module` or `--script`, raw bytes via `newline=""`) in one fresh `z-run` process under `timeout`, classifies PASS/FAIL/CRASH/TIMEOUT/SKIP (`noStrict` tests are skipped: the engine is always-strict by design), emits JSONL in parallel.
 - `report.py` — aggregates the JSONL into `REPORT.md`: pass rate by area, root causes grouped by message shape, features in fails, crashes.
 - `REPORT.md` — the current baseline with the divergence analysis.
 - `compare.py` — checks identical, duplicate-free coverage and compares outcomes
@@ -23,25 +23,27 @@ The suite is cloned separately (`git clone --depth 1 https://github.com/tc39/tes
 Use the capped ReleaseFast recipe below for measurements comparable to the
 historical baseline; a default Debug binary or an uncapped sweep changes results.
 
-## Current measurement: z-interpreter@3423923 (v0.4.34 + Stage 3 `ShadowRealm`) / Zig 0.17.0
+## Current measurement: z-interpreter@a5a8103 (v0.4.35 + ES Modules Core M0+M1) / Zig 0.17.0
 
-The **2026-12-08** ReleaseFast sweep uses **z-interpreter** (`3423923`, `v0.4.34`), **z-run** (`3d09cfd`, `v0.1.15`), and package cascade: **z-regex v0.9.6**, **z-lexer v0.1.5**, **z-string v0.4.6**, **z-parser v0.1.7**, **z-statements v0.2.8**, **z-functions v0.2.8**, **z-array v0.2.2**, **z-object v0.2.3**, **z-buffer v0.2.0**, **z-value v0.1.14**, **z-json v0.2.1**, **z-yaml v0.3.1**, **z-toml v0.3.1**, **z-voca v0.2.1**, **z-args v0.2.0**, and **z-temporal v0.2.9** (`913675a`).
+The **2026-12-08** ReleaseFast sweep uses **z-interpreter** (`a5a8103`, `v0.4.35`), **z-run** (`1217e15`, `v0.1.16`), and package cascade: **z-regex v0.9.6**, **z-lexer v0.1.5**, **z-string v0.4.6**, **z-parser v0.1.8**, **z-statements v0.2.9**, **z-functions v0.2.9**, **z-array v0.2.2**, **z-object v0.2.3**, **z-buffer v0.2.0**, **z-value v0.1.14**, **z-json v0.2.1**, **z-yaml v0.3.1**, **z-toml v0.3.1**, **z-voca v0.2.1**, **z-args v0.2.0**, and **z-temporal v0.2.9** (`913675a`).
 Test262 checkout: `9e61c12835c5e4a3bdba93850427e6742c4f64c4`.
 Scope: `test/language test/built-ins`, 3 workers, 5-second timeout and a
-2 GiB per-process address-space cap. The runner is unchanged and has no
-separately selectable UTF-16/WTF-8 modes.
+2 GiB per-process address-space cap. `runner.py` caches harness preloads per
+include combination (`--preload`) and executes each test directly from its real
+directory (`--module` or `--script`, `newline=""`) to preserve relative module
+fixtures and raw line terminators.
 
 | Result | Count |
 |---|---:|
-| PASS | 44,464 |
-| FAIL | 1,175 |
+| PASS | 44,603 |
+| FAIL | 1,036 |
 | CRASH | 0 |
 | TIMEOUT | 0 |
 | SKIP | 1,742 |
 | Total | 47,381 |
 | Executed | 45,639 |
 
-Pass rate: **97.43% of executed tests** (44,464 / 45,639; **97.4%** in `REPORT.md`, up +63 FAIL→PASS from `06c0930` / +238 FAIL→PASS from `702848e` / +308 FAIL→PASS from `550e832` / +468 PASS from `ed1d435` / +963 PASS from `31c7c43` / +2,423 PASS from `v0.4.19`, **0 CRASH**, **0 TIMEOUT**, **0 regresiones**). Key consolidation milestones across this progression:
+Pass rate: **97.73% of executed tests** (44,603 / 45,639; **97.7%** in `REPORT.md`, up +139 FAIL→PASS from `3423923` / +202 FAIL→PASS from `06c0930` / +377 FAIL→PASS from `702848e` / +447 FAIL→PASS from `550e832` / +607 PASS from `ed1d435` / +1,102 PASS from `31c7c43` / +2,562 PASS from `v0.4.19`, **0 CRASH**, **0 TIMEOUT**, **0 regresiones**). Key consolidation milestones across this progression:
 - **Bytecode VM**: JSValue 16B execution loop (fib 1.02s vs tree-walker 6.3s).
 - **Temporal 100.0% absolute**: 4,603 PASS / 0 FAIL in `test/built-ins/Temporal/` (4,611 / 4,611 including the 8 `Date.prototype.toTemporalInstant` tests; zero failures remaining).
 - **Object & Array conformance**: E3/E4 conformance consolidated with zero generic array regressions.
@@ -82,15 +84,16 @@ Pass rate: **97.43% of executed tests** (44,464 / 45,639; **97.4%** in `REPORT.m
 - **Fase B4 — ES2025 RegExp Modifiers `(?ims-ims:...)` (`z-regex v0.9.6`, `z-interpreter@702848e` `v0.4.30`, `z-run v0.1.13`, 44,225 PASS [44,226 con recheck serial] / 96.90% [96.9% en REPORT.md], 0 CRASH)**: Cierre de **70/70 (100.0% absoluto)** en `built-ins/RegExp/regexp-modifiers/` (+70 FAIL→PASS, `built-ins/RegExp` sube de 95.5% a **99.2% [1,863/1,878]**, quedando solo 3 FAIL del motor y 12 `cross-realm`): lexer/parser/lowering `modifier_scope` con bitmasks `i`/`m`/`s` add/remove, aserciones per-scope `word_boundary_ci`/`not_word_boundary_ci` en Tier 0 (DFA + PikeVM fallback en patrones `/u` mixtos + OnePass), opcodes `WORD_BOUNDARY_CI`/`NOT_WORD_BOUNDARY_CI` en Tier 2 y JIT nativo (`U+017F`/`U+212A` bajo `/u`+`i`), y propagación limpia en toda la cascada de dependencias (`z-lexer v0.1.5` → `z-voca v0.2.1` → `z-run v0.1.13`); **0 regresiones reales** (1 `TIMEOUT` transitorio por contención de CPU en `decodeURI/S15.1.3.1_A2.5_T1.js`, verificado `PASS` serial en `3.65 s`).
 - **Fase B5 — Multi-Realm + `$262.createRealm()` (`z-interpreter@06c0930` `v0.4.32`, `z-run v0.1.14`, 44,401 PASS / 97.29% [97.3% en REPORT.md], `TIMEOUT=0`, 0 CRASH)**: Cierre de **175/175 (100.0% absoluto)** de todos los tests cross-realm no-`ShadowRealm` de Test262 (+175 FAIL→PASS vs `702848e`, **0 regresiones**, **0 cambios en repos externos**): arquitectura *Active Realm Swap* (`src/realm.zig`, cero overhead single-realm), 53 constructores intrínsecos registrados en `ctor_intrinsics` para `GetPrototypeFromConstructor` O(1) inmune a mutación de globales, `GetFunctionRealm` recursivo sobre `Proxy` y `BoundFunction`, 15 well-known symbols compartidos a nivel de agente, acceso/escritura/borrado/descriptores/IC sobre cualquier `globalThis` de cualquier realm, `ArraySpeciesCreate` ECMA-262 9.4.2.3 paso 6, errores post-cuerpo de constructores derivados en el realm del caller (10.2.2 pasos 11-15), `$262.{global,createRealm,gc}`, y **34 áreas nuevas cerradas al 100.0% absoluto** (`Object` 3,400/3,400, `Array` 3,045/3,045, `String` 1,220/1,220, `Promise` 726/726, `TypedArrayConstructors` 722/722, `Date` 594/594, `DataView` 561/561, `Iterator` 514/514, `Set` 382/382, `Number` 340/340, `ArrayBuffer` 221/221, `Map` 203/203, `JSON` 165/165, `WeakMap` 141/141, `SharedArrayBuffer` 104/104, `AsyncDisposableStack` 104/104, `Symbol` 96/96, `NativeErrors` 94/94, `Error` 93/93, `DisposableStack` 93/93, `WeakSet` 85/85, `BigInt` 77/77, `decodeURI` 55/55, `Boolean` 51/51, `FinalizationRegistry` 47/47, `WeakRef` 29/29, `AggregateError` 25/25, `GeneratorFunction` 23/23, `AsyncGeneratorFunction` 23/23, `SuppressedError` 22/22, `AsyncFunction` 18/18, `ThrowTypeError` 14/14, `language/eval-code` 127/127, `language/types` 104/104; además `Proxy` 299/300 = 99.7%, `RegExp` 1,875/1,878 = 99.8%, `Function` 419/421 = 99.5%).
 - **Fase B6 — Stage 3 `ShadowRealm` (`z-interpreter@3423923` `v0.4.34`, `z-run v0.1.15`, 44,464 PASS / 97.43% [97.4% en REPORT.md], `TIMEOUT=0`, 0 CRASH)**: Cierre de **63/64 (98.4%, 100% de todos los tests ejecutables; el único FAIL restante es `import-value.js` por ruta `/tmp` de fixture en `runner.py`)** en `built-ins/ShadowRealm` (+63 FAIL→PASS vs `06c0930`, **0 regresiones**, **0 cambios en repos externos**): reutilización directa de `src/realm.zig` vía `createRealmRecord()` + `ObjectSlots.shadow_realm`, `ShadowRealm` constructor/prototype/`@@toStringTag`, `PerformShadowRealmEval` en 2 fases (`SyntaxError` en `callerRealm` para parse/early errors; `TypeError` en `callerRealm` para excepciones en runtime; scope léxico fresco por evaluación sin modo estricto condicional), `WrappedFunction` exotic objects rastreados en GC (`WrappedFnCtx` + `CopyNameAndLength` + `GetWrappedValue` + prototipo y `TypeError` del `callerRealm` + proxies revocados + múltiples realms hermanos/anidados), `ShadowRealm.prototype.importValue` con `ToString(specifier)` síncrono y caché de módulos por realm, fix de accessors heredados en `globalThis.__proto__ = ...`, y borrado de entradas `statics` en `delete f.name`/`delete f.length`.
+- **Fases M0 + M1 — Infraestructura `--preload`/`--module`/`--script` + ES Modules Core (`z-parser v0.1.8`, `z-statements v0.2.9`, `z-functions v0.2.9`, `z-interpreter@a5a8103` `v0.4.35`, `z-run@1217e15` `v0.1.16`, 44,603 PASS / 97.73% [97.7% en REPORT.md], `TIMEOUT=0`, 0 CRASH)**: **+139 FAIL→PASS** vs `3423923` (**0 regresiones**): runner con caché de harness vía `--preload` y ejecución directa en disco (`newline=""`, `--module`/`--script`), cargador de módulos en 3 fases (`Load Graph → Link → Evaluate`), bindings indirectos vivos (`Environment.indirect_bindings` + soporte en Bytecode VM) con ciclos/self-imports y TDZ, `Module Namespace Exotic Object` completo (ECMA-262 10.4.6 + `for-in`/`super` TDZ), `import.meta`, `export * as <ModuleExportName>`, nombres de export/import string ES2022, `import {} from '...'`, `export default function/class` hoisting/binding local y detección de star-exports ambiguos. Cierre al **100.0% absoluto** de **`built-ins/Function` (421/421)**, **`built-ins/Proxy` (300/300)**, **`built-ins/ShadowRealm` (64/64)**, **`language/expressions/import.meta` (22/22)** y **`language/module-code/namespace` (38/38)** — dejando **66 de las 68 áreas de `test/built-ins/` al 100.0%** (solo restan `RegExp` 99.8% [3 FAILs de `z-regex`] y `AbstractModuleSource` 0/8).
 
 Compared with the October v0.2.0 sweep, zero real PASS regressions reproduced.
 The lookbehind test `test/built-ins/RegExp/named-groups/lookbehind.js` remains a known gap: z-regex v0.9.6 does not support backward lookbehind with captures under `u` (`/(?<=(?<a>\w){3})f/u`).
 
-Input: `/tmp/sweep-3423923.jsonl`.
+Input: `/tmp/sweep-a5a8103.jsonl`.
 Regenerate the committed report with:
 
 ```sh
-python3 report.py /tmp/sweep-3423923.jsonl > REPORT.md
+python3 report.py /tmp/sweep-a5a8103.jsonl > REPORT.md
 ```
 
 ## Historical measurement: z-interpreter v0.1.0 / Zig 0.17.0

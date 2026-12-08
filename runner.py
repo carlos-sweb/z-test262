@@ -3,19 +3,23 @@
 
 No dependencies: the YAML frontmatter is parsed with regexes for the
 fields that matter (negative, flags, features, includes). One fresh
-z-run process per test, under timeout. Emits JSONL; report.py aggregates.
+z-run process per test, under timeout. Harness includes are cached per
+combination and passed via `--preload`, while the test file itself runs
+directly from its real directory (`--module` or `--script`) so relative
+module fixtures and raw line terminators (`\\r`/`\\r\\n`) are preserved.
 """
-import argparse, json, os, re, subprocess, sys, tempfile
+import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 from multiprocessing import Pool
 
 FRONTMATTER = re.compile(r"/\*---(.*?)---\*/", re.S)
+
 
 def parse_meta(src):
     m = FRONTMATTER.search(src)
     meta = {"flags": [], "features": [], "includes": [], "negative": None}
     if not m:
         return meta
-    y = m.group(1)
+    y = m.group(1).replace("\r\n", "\n").replace("\r", "\n")
     fm = re.search(r"^\s*flags:\s*\[(.*?)\]", y, re.M)
     if fm:
         meta["flags"] = [f.strip() for f in fm.group(1).split(",") if f.strip()]
@@ -39,11 +43,40 @@ def parse_meta(src):
         }
     return meta
 
+
+def ensure_harness(harness_dir, cache_dir, includes):
+    key = "\n".join(includes)
+    digest = hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
+    dest = os.path.join(cache_dir, f"h_{digest}.js")
+    if os.path.exists(dest):
+        return dest, None
+    parts = []
+    for h in includes:
+        try:
+            with open(os.path.join(harness_dir, h), encoding="utf-8", newline="") as fh:
+                parts.append(fh.read())
+        except FileNotFoundError:
+            return None, h
+    fd, tmp = tempfile.mkstemp(prefix=".h_", suffix=".js", dir=cache_dir)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="") as tf:
+            tf.write("\n".join(parts))
+        os.replace(tmp, dest)
+    except Exception:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+    return dest, None
+
+
 def run_one(job):
-    path, suite, zrun, timeout_s = job
+    path, suite, zrun, timeout_s, cache_dir = job
     rel = os.path.relpath(path, suite)
     try:
-        src = open(path, encoding="utf-8").read()
+        with open(path, encoding="utf-8", newline="") as fh:
+            src = fh.read()
     except Exception as e:
         return {"path": rel, "result": "ERROR", "reason": f"read: {e}", "features": []}
     meta = parse_meta(src)
@@ -55,30 +88,24 @@ def run_one(job):
     if "CanBlockIsFalse" in flags:
         return {"path": rel, "result": "SKIP", "reason": "agent flag", "features": meta["features"]}
 
-    harness_dir = os.path.join(suite, "harness")
-    parts = []
+    cmd = [zrun]
     if "raw" not in flags:
-        for h in ["sta.js", "assert.js"] + meta["includes"] + (["doneprintHandle.js"] if "async" in flags else []):
-            try:
-                parts.append(open(os.path.join(harness_dir, h), encoding="utf-8").read())
-            except FileNotFoundError:
-                return {"path": rel, "result": "SKIP", "reason": f"missing harness include {h}", "features": meta["features"]}
-    parts.append(src)
-    composed = "\n".join(parts)
+        harness_dir = os.path.join(suite, "harness")
+        includes = ["sta.js", "assert.js"] + meta["includes"] + (["doneprintHandle.js"] if "async" in flags else [])
+        harness_path, missing = ensure_harness(harness_dir, cache_dir, includes)
+        if missing is not None:
+            return {"path": rel, "result": "SKIP", "reason": f"missing harness include {missing}", "features": meta["features"]}
+        cmd.extend(["--preload", harness_path])
 
-    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as tf:
-        tf.write(composed)
-        tmp = tf.name
+    cmd.append("--module" if "module" in flags else "--script")
+    cmd.append(path)
+
     try:
-        proc = subprocess.run([zrun, tmp], capture_output=True, text=True, timeout=timeout_s, errors="replace")
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_s, errors="replace")
         exit_code = proc.returncode
         out, err = proc.stdout, proc.stderr
     except subprocess.TimeoutExpired:
-        os.unlink(tmp)
         return {"path": rel, "result": "TIMEOUT", "reason": "", "features": meta["features"]}
-    finally:
-        try: os.unlink(tmp)
-        except FileNotFoundError: pass
 
     if exit_code < 0 or exit_code > 1:
         return {"path": rel, "result": "CRASH", "reason": f"exit {exit_code}: {err.strip()[:160]}", "features": meta["features"]}
@@ -96,6 +123,7 @@ def run_one(job):
     if exit_code == 0:
         return {"path": rel, "result": "PASS", "reason": "", "features": meta["features"]}
     return {"path": rel, "result": "FAIL", "reason": err.strip()[:200], "features": meta["features"]}
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -115,15 +143,20 @@ def main():
                     files.append(os.path.join(root, n))
     print(f"{len(files)} tests", file=sys.stderr)
 
-    jobs = [(f, args.suite, args.zrun, args.timeout) for f in files]
-    done = 0
-    with open(args.out, "w", encoding="utf-8") as out, Pool(args.jobs) as pool:
-        for res in pool.imap_unordered(run_one, jobs, chunksize=32):
-            out.write(json.dumps(res) + "\n")
-            done += 1
-            if done % 2000 == 0:
-                print(f"{done}/{len(files)}", file=sys.stderr)
-    print("done", file=sys.stderr)
+    cache_dir = tempfile.mkdtemp(prefix="ztest262_harness_")
+    try:
+        jobs = [(f, args.suite, args.zrun, args.timeout, cache_dir) for f in files]
+        done = 0
+        with open(args.out, "w", encoding="utf-8") as out, Pool(args.jobs) as pool:
+            for res in pool.imap_unordered(run_one, jobs, chunksize=32):
+                out.write(json.dumps(res) + "\n")
+                done += 1
+                if done % 2000 == 0:
+                    print(f"{done}/{len(files)}", file=sys.stderr)
+        print("done", file=sys.stderr)
+    finally:
+        shutil.rmtree(cache_dir, ignore_errors=True)
+
 
 if __name__ == "__main__":
     main()

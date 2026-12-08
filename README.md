@@ -23,25 +23,25 @@ The suite is cloned separately (`git clone --depth 1 https://github.com/tc39/tes
 Use the capped ReleaseFast recipe below for measurements comparable to the
 historical baseline; a default Debug binary or an uncapped sweep changes results.
 
-## Current measurement: z-interpreter@550e832 (v0.4.19 + Parser Capa 1/2 + Fases 7–8 + JIT J2.5–J3 + Spec Quickwins 1–3 + Temporal 100% + Operación 27 + Fase A Lotes 1–15 + Fase B1 RAB/GSAB + Fase B2 using/await using + Fase B3 Atomics 100%) / Zig 0.17.0
+## Current measurement: z-interpreter@702848e (v0.4.30 + ES2025 RegExp Modifiers `z-regex v0.9.6`) / Zig 0.17.0
 
-The **2026-12-02** ReleaseFast sweep uses **z-interpreter** (`550e832`), **z-run** (`4261dcb`), and package cascade: **z-parser v0.1.2**, **z-statements v0.2.3**, **z-functions v0.2.3**, **z-array v0.2.1**, **z-object v0.2.1**, **z-buffer v0.2.0**, **z-value v0.1.9**, **z-json v0.1.9**, **z-yaml v0.2.8**, **z-toml v0.2.8**, **z-temporal v0.2.9** (`913675a`), and **z-regex v0.9.1**.
+The **2026-12-07** ReleaseFast sweep uses **z-interpreter** (`702848e`, `v0.4.30`), **z-run** (`32b3871`, `v0.1.13`), and package cascade: **z-regex v0.9.6**, **z-lexer v0.1.5**, **z-string v0.4.6**, **z-parser v0.1.7**, **z-statements v0.2.8**, **z-functions v0.2.8**, **z-array v0.2.2**, **z-object v0.2.3**, **z-buffer v0.2.0**, **z-value v0.1.14**, **z-json v0.2.1**, **z-yaml v0.3.1**, **z-toml v0.3.1**, **z-voca v0.2.1**, **z-args v0.2.0**, and **z-temporal v0.2.9** (`913675a`).
 Test262 checkout: `9e61c12835c5e4a3bdba93850427e6742c4f64c4`.
-Scope: `test/language test/built-ins`, 3–4 workers, 5-second timeout and a
+Scope: `test/language test/built-ins`, 4 workers, 5-second timeout and a
 2 GiB per-process address-space cap. The runner is unchanged and has no
 separately selectable UTF-16/WTF-8 modes.
 
 | Result | Count |
 |---|---:|
-| PASS | 44,156 |
-| FAIL | 1,483 |
+| PASS | 44,225 *(44,226 con recheck serial)* |
+| FAIL | 1,413 |
 | CRASH | 0 |
-| TIMEOUT | 0 |
+| TIMEOUT | 1 *(transitorio en `decodeURI/S15.1.3.1_A2.5_T1.js`; PASS serial en 3.65 s)* |
 | SKIP | 1,742 |
 | Total | 47,381 |
 | Executed | 45,639 |
 
-Pass rate: **96.75% of executed tests** (44,156 / 45,639; **96.8%** in `REPORT.md`, up +160 PASS from `ed1d435` / +655 PASS from `31c7c43` / +1,135 PASS from `1813ebe` / +2,115 PASS from `v0.4.19`, 0 regressions). Key consolidation milestones across this progression:
+Pass rate: **96.90% of executed tests** (44,225 / 45,639 en sweep paralelo; **44,226 / 45,639 = 96.90%** con recheck serial de `decodeURI/S15.1.3.1_A2.5_T1.js`; **96.9%** in `REPORT.md`, up +70 FAIL→PASS from `550e832` / +230 PASS from `ed1d435` / +725 PASS from `31c7c43` / +2,185 PASS from `v0.4.19`, 0 real regressions). Key consolidation milestones across this progression:
 - **Bytecode VM**: JSValue 16B execution loop (fib 1.02s vs tree-walker 6.3s).
 - **Temporal 100.0% absolute**: 4,603 PASS / 0 FAIL in `test/built-ins/Temporal/` (4,611 / 4,611 including the 8 `Date.prototype.toTemporalInstant` tests; zero failures remaining).
 - **Object & Array conformance**: E3/E4 conformance consolidated with zero generic array regressions.
@@ -79,15 +79,16 @@ Pass rate: **96.75% of executed tests** (44,156 / 45,639; **96.8%** in `REPORT.m
 - **Fase B1 — Resizable ArrayBuffer & Growable SharedArrayBuffer (`z-buffer v0.2.0`, `z-value v0.1.9`, `z-json v0.1.9`, `z-yaml`/`z-toml v0.2.8`, `z-interpreter@635a5c7`, 43,887 PASS / 96.16% [96.2% en REPORT.md], `TIMEOUT=0`, 0 CRASH)**: Cierre de **386/386 (100.0%)** de los tests RAB/GSAB alcanzables (solo 1 test dependiente de `Atomics.waitAsync` permanece fuera): cierre de **100.0% absoluto [1,438/1,438]** en `built-ins/TypedArray` (+199 PASS), **100.0% [3,399/3,400]** en `built-ins/Object` (+4 PASS: `[[PreventExtensions]]` en RAB TypedArrays y `defineProperty` con crecimiento), **100.0% absoluto [18/18]** en `language/destructuring` (+1 PASS), **99.6% [559/561]** en `built-ins/DataView` (+30 PASS: 100% de casos no-`createRealm`), **99.5% [3,029/3,045]** en `built-ins/Array` (+78 PASS: `Array.prototype.*` sobre RAB TypedArrays con resize en callbacks), **99.5% [220/221]** en `built-ins/ArrayBuffer` (+36 PASS: 100% de casos no-`createRealm`, `{ maxByteLength }`, `resize()`, `transfer()` preservando resizability y `sliceToImmutable`), **99.0% [103/104]** en `built-ins/SharedArrayBuffer` (+23 PASS: 100% de casos no-`createRealm`, `grow()`, `growable`, `maxByteLength`), `built-ins/TypedArrayConstructors` sube a **96.7% [698/722]** (+6 PASS), `built-ins/Atomics` sube a **58.7% [227/387]** (+4 PASS), `language/statements` sube a **98.3% [8,717/8,865]** (+4 PASS en `for-of`), y `built-ins/Function` sube a **96.4% [406/421]** (+1 PASS en `apply`); **+386 PASS** vs `31c7c43`, superando el **96.1%+** con **0 CRASH**, **0 TIMEOUT** y **0 regresiones**.
 - **Fase B2 — Explicit Resource Management `using` / `await using` (`z-statements v0.2.3`, `z-functions v0.2.3`, `z-interpreter@ed1d435`, 43,996 PASS / 96.40% [96.4% en REPORT.md], `TIMEOUT=0`, 0 CRASH)**: Cierre de **109/109 (100.0%)** de los tests `using`/`await using`/`for-of` alcanzables sin regresiones en ninguno de los 59 tests negativos de sintaxis: `language/statements` sube de 98.3% a **99.6% [8,826/8,865]** (`await-using` +63, `using` +43, `for-of` +3) con gramática contextual `[no LineTerminator here]`, `for (using of = ...)` vs `for (using of of ...)`, `for (await using of of ...)`, `await` en `static {}` vs arrows anidados, stack `Environment.disposables` trazado por GC, `AddDisposableResource`/`DisposeResources` LIFO con `SuppressedError`, fallback `Symbol.asyncDispose` → `Symbol.dispose`, tick `.dummy` para `await using _ = null/undefined`, TDZ, inmutabilidad, `NamedEvaluation`, `!c.empty` en `eval` (`cptn-value`), `for` c-style y `for-of`/`for-await-of` por iteración; **+109 PASS** vs `635a5c7` (**+495 PASS** acumulados en Fase B), con **0 CRASH**, **0 TIMEOUT** y **0 regresiones**.
 - **Fase B3 — `Atomics.waitAsync` + `WaiterList` FIFO + `$262.agent` multihilo (`z-interpreter@550e832`, 44,156 PASS / 96.75% [96.8% en REPORT.md], `TIMEOUT=0`, 0 CRASH)**: Cierre de **100.0% absoluto [387/387]** en `built-ins/Atomics` (+160/160 PASS, 0 FAIL, 0 TIMEOUT, 0 cascada de repos externos): `AgentCluster` con `FutexMutex`/`FutexCond` (`INT_MAX` en `FUTEX_WAKE`) y `WaiterList` FIFO thread-safe por bloque de memoria + byte offset, todas las operaciones `Atomics.*` actualizadas a atómicos reales `.seq_cst` (`@atomicRmw`/`@cmpxchgStrong`/`@atomicLoad`/`@atomicStore`) con validación de límites viva, `Atomics.waitAsync` (aridad 4, resolución síncrona `{ async: false, value }` y asíncrona `{ async: true, value: Promise }` con event loop futex-despertable), `Atomics.wait` / `Atomics.notify` entre hilos OS reales, aislamiento `threadlocal` en cachés de VM/entorno/Temporal, compartición de `SharedArrayBuffer` sin doble liberación vía `noop_free_allocator` + `broadcast_sabs` enraizados en GC + `shutdownAndJoin()` antes del teardown, y API host completa `$262.agent.{start,broadcast,receiveBroadcast,report,getReport,sleep,leaving,monotonicNow}`; **+160 PASS** vs `ed1d435` (**+655 PASS** acumulados en Fase B), con **0 CRASH**, **0 TIMEOUT** y **0 regresiones**.
+- **Fase B4 — ES2025 RegExp Modifiers `(?ims-ims:...)` (`z-regex v0.9.6`, `z-interpreter@702848e` `v0.4.30`, `z-run v0.1.13`, 44,225 PASS [44,226 con recheck serial] / 96.90% [96.9% en REPORT.md], 0 CRASH)**: Cierre de **70/70 (100.0% absoluto)** en `built-ins/RegExp/regexp-modifiers/` (+70 FAIL→PASS, `built-ins/RegExp` sube de 95.5% a **99.2% [1,863/1,878]**, quedando solo 3 FAIL del motor y 12 `cross-realm`): lexer/parser/lowering `modifier_scope` con bitmasks `i`/`m`/`s` add/remove, aserciones per-scope `word_boundary_ci`/`not_word_boundary_ci` en Tier 0 (DFA + PikeVM fallback en patrones `/u` mixtos + OnePass), opcodes `WORD_BOUNDARY_CI`/`NOT_WORD_BOUNDARY_CI` en Tier 2 y JIT nativo (`U+017F`/`U+212A` bajo `/u`+`i`), y propagación limpia en toda la cascada de dependencias (`z-lexer v0.1.5` → `z-voca v0.2.1` → `z-run v0.1.13`); **0 regresiones reales** (1 `TIMEOUT` transitorio por contención de CPU en `decodeURI/S15.1.3.1_A2.5_T1.js`, verificado `PASS` serial en `3.65 s`).
 
 Compared with the October v0.2.0 sweep, zero real PASS regressions reproduced.
-The lookbehind test `test/built-ins/RegExp/named-groups/lookbehind.js` remains a known gap: z-regex v0.9.1 does not support backward lookbehind with captures under `u` (`/(?<=(?<a>\w){3})f/u`).
+The lookbehind test `test/built-ins/RegExp/named-groups/lookbehind.js` remains a known gap: z-regex v0.9.6 does not support backward lookbehind with captures under `u` (`/(?<=(?<a>\w){3})f/u`).
 
-Input: `/tmp/sweep-550e832.jsonl`.
+Input: `/tmp/sweep-702848e.jsonl`.
 Regenerate the committed report with:
 
 ```sh
-python3 report.py /tmp/sweep-550e832.jsonl > REPORT.md
+python3 report.py /tmp/sweep-702848e.jsonl > REPORT.md
 ```
 
 ## Historical measurement: z-interpreter v0.1.0 / Zig 0.17.0

@@ -1,6 +1,6 @@
 # Test262 — z-* engine divergence report
 
-Total: 47381 tests | ran: 45639 | **PASS: 45580 (99.9% of those ran)** | FAIL: 59 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
+Total: 47381 tests | ran: 45639 | **PASS: 45592 (99.9% of those ran)** | FAIL: 47 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
 
 
 ## Pass rate by area
@@ -80,12 +80,12 @@ Total: 47381 tests | ran: 45639 | **PASS: 45580 (99.9% of those ran)** | FAIL: 5
 | test/language/directive-prologue | 5 | 0 | 0 | 0 | 57 | 100.0% |
 | test/language/eval-code | 127 | 0 | 0 | 0 | 220 | 100.0% |
 | test/language/export | 3 | 0 | 0 | 0 | 0 | 100.0% |
-| test/language/expressions | 10492 | 22 | 0 | 0 | 588 | 99.8% |
+| test/language/expressions | 10497 | 17 | 0 | 0 | 588 | 99.8% |
 | test/language/function-code | 108 | 0 | 0 | 0 | 109 | 100.0% |
 | test/language/future-reserved-words | 48 | 0 | 0 | 0 | 7 | 100.0% |
 | test/language/global-code | 37 | 0 | 0 | 0 | 5 | 100.0% |
 | test/language/identifier-resolution | 9 | 0 | 0 | 0 | 5 | 100.0% |
-| test/language/identifiers | 264 | 4 | 0 | 0 | 0 | 98.5% |
+| test/language/identifiers | 268 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/import | 128 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/keywords | 25 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/line-terminators | 41 | 0 | 0 | 0 | 0 | 100.0% |
@@ -96,7 +96,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 45580 (99.9% of those ran)** | FAIL: 5
 | test/language/rest-parameters | 11 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/source-text | 1 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/statementList | 80 | 0 | 0 | 0 | 0 | 100.0% |
-| test/language/statements | 8835 | 30 | 0 | 0 | 472 | 99.7% |
+| test/language/statements | 8838 | 27 | 0 | 0 | 472 | 99.7% |
 | test/language/types | 104 | 0 | 0 | 0 | 9 | 100.0% |
 | test/language/white-space | 67 | 0 | 0 | 0 | 0 | 100.0% |
 
@@ -104,22 +104,10 @@ Total: 47381 tests | ran: 45639 | **PASS: 45580 (99.9% of those ran)** | FAIL: 5
 
 - **22x** `Engine error: StackOverflow`
   - e.g.: `test/language/expressions/tco-pos.js`
-- **16x** `SyntaxError: UnexpectedCharacter`
+- **14x** `SyntaxError: UnexpectedCharacter`
   - e.g.: `test/language/expressions/class/decorator/syntax/class-valid/decorator-member-expr-private-identifier.js`
 - **8x** `Uncaught RangeError: Maximum call stack size exceeded`
   - e.g.: `test/language/expressions/tagged-template/tco-call.js`
-- **4x** `SyntaxError: UnexpectedToken`
-  - e.g.: `test/language/expressions/object/literal-property-name-bigint.js`
-- **2x** `SyntaxError: InvalidUnicodeEscape`
-  - e.g.: `test/language/identifiers/part-unicode-15.1.0-class-escaped.js`
-- **1x** `SyntaxError: UnterminatedRegex`
-  - e.g.: `test/language/expressions/division/S11.5.2_A3_T1.5.js`
-- **1x** `SyntaxError: InvalidExponentiationOperand`
-  - e.g.: `test/language/expressions/exponentiation/exp-operator-precedence-update-expression-semantics.js`
-- **1x** `Uncaught { message: Expected SameValue(«null», «null») to be false }`
-  - e.g.: `test/language/expressions/in/private-field-rhs-non-object.js`
-- **1x** `Uncaught { message: Expected a ReferenceError to be thrown but no exception was thrown at all }`
-  - e.g.: `test/language/statements/async-function/syntax-declaration-no-line-terminator.js`
 - **1x** `Uncaught SyntaxError: Invalid regular expression: /(?<=a(?=([^a]{N})d)\w{N})\w\w/`
   - e.g.: `test/built-ins/RegExp/lookBehind/nested-lookaround.js`
 - **1x** `Uncaught SyntaxError: Invalid regular expression: /(?<=(?<a>\w){N})f/`
@@ -130,17 +118,8 @@ Total: 47381 tests | ran: 45639 | **PASS: 45580 (99.9% of those ran)** | FAIL: 5
 ## Top features present in FAILs
 
 - 30x tail-call-optimization
-- 19x class
+- 14x class
 - 14x decorators
-- 3x class-fields-private
 - 2x coalesce-expression
-- 2x class-fields-public
 - 2x regexp-lookbehind
-- 1x exponentiation
-- 1x class-fields-private-in
-- 1x BigInt
-- 1x destructuring-binding
-- 1x let
-- 1x class-static-fields-public
-- 1x generators
 - 1x regexp-named-groups

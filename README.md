@@ -23,9 +23,9 @@ The suite is cloned separately (`git clone --depth 1 https://github.com/tc39/tes
 Use the capped ReleaseFast recipe below for measurements comparable to the
 historical baseline; a default Debug binary or an uncapped sweep changes results.
 
-## Current measurement: z-interpreter@470da0f (v0.4.38 + M4 Modules Complete) / Zig 0.17.0
+## Current measurement: z-interpreter@780709e (v0.4.39 + 12 Misc Parser/Lexer/Runtime Fixes) / Zig 0.17.0
 
-The **2026-12-08** ReleaseFast sweep uses **z-interpreter** (`470da0f`, `v0.4.38`), **z-run** (`afb1a2c`, `v0.1.19`), and package cascade: **z-regex v0.9.6**, **z-lexer v0.1.5**, **z-string v0.4.6**, **z-parser v0.1.12**, **z-statements v0.2.13**, **z-functions v0.2.13**, **z-array v0.2.2**, **z-object v0.2.3**, **z-buffer v0.2.0**, **z-value v0.1.14**, **z-json v0.2.1**, **z-yaml v0.3.1**, **z-toml v0.3.1**, **z-voca v0.2.1**, **z-args v0.2.0**, and **z-temporal v0.2.9** (`913675a`).
+The **2026-12-08** ReleaseFast sweep uses **z-interpreter** (`780709e`, `v0.4.39`), **z-run** (`376da85`, `v0.1.20`), and package cascade: **z-regex v0.9.6**, **z-lexer v0.1.6**, **z-string v0.4.6**, **z-parser v0.1.13**, **z-statements v0.2.14**, **z-functions v0.2.14**, **z-array v0.2.2**, **z-object v0.2.3**, **z-buffer v0.2.0**, **z-value v0.1.14**, **z-json v0.2.1**, **z-yaml v0.3.1**, **z-toml v0.3.1**, **z-voca v0.2.1**, **z-args v0.2.0**, and **z-temporal v0.2.9** (`913675a`).
 Test262 checkout: `9e61c12835c5e4a3bdba93850427e6742c4f64c4`.
 Scope: `test/language test/built-ins`, 3 workers, 5-second timeout and a
 2 GiB per-process address-space cap. `runner.py` caches harness preloads per
@@ -35,15 +35,15 @@ fixtures and raw line terminators.
 
 | Result | Count |
 |---|---:|
-| PASS | 45,580 |
-| FAIL | 59 |
+| PASS | 45,592 |
+| FAIL | 47 |
 | CRASH | 0 |
 | TIMEOUT | 0 |
 | SKIP | 1,742 |
 | Total | 47,381 |
 | Executed | 45,639 |
 
-Pass rate: **99.87% of executed tests** (45,580 / 45,639; **99.9%** in `REPORT.md`, up +270 FAIL→PASS from `2320967` / +521 FAIL→PASS from `43fc641` / +977 FAIL→PASS from `a5a8103` / +1,116 FAIL→PASS from `3423923` / +1,179 FAIL→PASS from `06c0930` / +1,354 FAIL→PASS from `702848e` / +1,424 FAIL→PASS from `550e832` / +1,584 PASS from `ed1d435` / +2,079 PASS from `31c7c43` / +3,539 PASS from `v0.4.19`, **0 CRASH**, **0 TIMEOUT**, **0 regresiones**). Key consolidation milestones across this progression:
+Pass rate: **99.90% of executed tests** (45,592 / 45,639; **99.9%** in `REPORT.md`, up +12 FAIL→PASS from `470da0f` / +282 FAIL→PASS from `2320967` / +533 FAIL→PASS from `43fc641` / +989 FAIL→PASS from `a5a8103` / +1,128 FAIL→PASS from `3423923` / +1,191 FAIL→PASS from `06c0930` / +1,366 FAIL→PASS from `702848e` / +1,436 FAIL→PASS from `550e832` / +1,596 PASS from `ed1d435` / +2,091 PASS from `31c7c43` / +3,551 PASS from `v0.4.19`, **0 CRASH**, **0 TIMEOUT**, **0 regresiones**). Key consolidation milestones across this progression:
 - **Bytecode VM**: JSValue 16B execution loop (fib 1.02s vs tree-walker 6.3s).
 - **Temporal 100.0% absolute**: 4,603 PASS / 0 FAIL in `test/built-ins/Temporal/` (4,611 / 4,611 including the 8 `Date.prototype.toTemporalInstant` tests; zero failures remaining).
 - **Object & Array conformance**: E3/E4 conformance consolidated with zero generic array regressions.
@@ -88,15 +88,16 @@ Pass rate: **99.87% of executed tests** (45,580 / 45,639; **99.9%** in `REPORT.m
 - **Fase M2 — Dynamic `import()` + ES2025 `options`/`with` (`z-parser v0.1.9`, `z-statements v0.2.10`, `z-functions v0.2.10`, `z-interpreter@43fc641` `v0.4.36`, `z-run@bb97302` `v0.1.17`, 45,059 PASS / 98.73% [98.7% en REPORT.md], `TIMEOUT=0`, 0 CRASH)**: **+456 FAIL→PASS** vs `a5a8103` (**0 regresiones**, cruzando el **98.7%+** con solo **580 FAILs** restantes en todo Test262): gramática `ImportCall` (`import(specifier[, options])` con coma final opcional, rechazo de `new import(...)`, `import()`, `import(...x)`, 3+ args y LHS), `EvaluateImportCall` ECMA-262 13.3.10.1 + 13.3.10.1.1 (resolución léxica de referrer vía `env.resolveModuleRecord()`, evaluación síncrona de `specifier`/`options`, `ToString` y validación de atributos `options.with` bajo `IfAbruptRejectPromise`, microtask FIFO `dynamicImportJob`, soporte `{ type: 'json' }` y `{ type: 'text' }`, limpieza de módulos sin enlazar ante errores de parse/link, caché de `ModuleRecord.eval_error` [`.errored`] rastreado en GC, y early errors `LexicallyDeclaredNames`/`VarDeclaredNames` en `ModuleBody` 16.2.1.1). Cierre al **100.0% absoluto** de **`dynamic-import` core (`395/395`)**, **`dynamic-import/import-attributes` (`59/59`)** y **`module-code/verify-dfs.js`** (`language/expressions` sube a **`98.4%` [10,341/10,514]**).
 - **Fase M3 — Top-Level `await` (`z-parser v0.1.11`, `z-statements v0.2.12`, `z-functions v0.2.12`, `z-interpreter@2320967` `v0.4.37`, `z-run@28ac0df` `v0.1.18`, 45,310 PASS / 99.28% [99.3% en REPORT.md], `TIMEOUT=0`, 0 CRASH)**: **+251 FAIL→PASS** vs `43fc641` (**0 regresiones**, superando el **99.2%+** con solo **329 FAILs** restantes en todo Test262): activación de `+Await` en modo módulo (`setModuleMode`), `await` unario crudo sin escapes con contexto `.regex_allowed` para `await /re/g`, rechazo de `await` como identificador/shorthand/binding/import en módulos (preservando `FunctionExpression` nombrada `await` en `static {}`), escáner estático `programHasTopLevelAwait` (incluyendo `for await`, `await using` y computed property names de clases/objetos sin descender a cuerpos anidados), y evaluación asíncrona de grafos cíclicos de módulos **ECMA-262 16.2.1.5.2** (`Evaluate`, `InnerModuleEvaluation`, `ExecuteAsyncModule` sobre fibras `FiberState`, `GatherAvailableAncestors`, `AsyncModuleExecutionFulfilled` ordenado por `async_eval_order`, `AsyncModuleExecutionRejected` con propagación de errores y encadenamiento con `import()` dinámico). Cierre al **100.0% absoluto** de **core Top-Level `await` (`0` FAILs restantes)**; `language/module-code` sube a **`99.2%` [594/599]** (solo restan 5 tests `source-phase-import` de M4).
 - **Fase M4 — Propuestas de Módulos (`import-attributes` estáticos + `import-bytes` + `import-defer` + `source-phase` + `%AbstractModuleSource%`, `z-parser v0.1.12`, `z-statements v0.2.13`, `z-functions v0.2.13`, `z-interpreter@470da0f` `v0.4.38`, `z-run@afb1a2c` `v0.1.19`, 45,580 PASS / 99.87% [99.9% en REPORT.md], `TIMEOUT=0`, 0 CRASH)**: **+270 / 270 FAIL→PASS (100.0%)** vs `2320967` (**0 regresiones**, alcanzando **99.9%** en `REPORT.md` con solo **59 FAILs** restantes en todo Test262): cláusula estática `with [no LT] { ... }` en `import`/`export ... from` con carga `json`/`text`/`bytes` (`Uint8Array` sobre `ArrayBuffer` inmutable) y caché compartida con `import()` dinámico; `import defer * as ns from '...'` + `import.defer()` + `Deferred Module Namespace` (`IsSymbolLikeNamespaceKey` para símbolos y `"then"`, `@@toStringTag = "Deferred Module"`, `GatherAsynchronousTransitiveDependencies`, `ReadyForSyncExecution`, `EnsureDeferredNamespaceEvaluation`, espera interna sin invocar `Promise.prototype.then`, `indirect_bindings` en `resolveCallGlobalCache` de la Bytecode VM); `import source` + `import.source()` + intrínseco `%AbstractModuleSource%` / `$262.AbstractModuleSource` + módulo sintético `<module source>` y re-exports `deferred_namespace`/`module_source`. Cierre al **100.0% absoluto** de **`built-ins/AbstractModuleSource` (8/8)** (**67 / 68 áreas de `test/built-ins/` al 100.0%**), **`language/module-code` (599/599)**, **`language/import` (128/128)** y **`dynamic-import` (100.0%)**; **`language/expressions` sube a `99.8%` [10,492/10,514]**.
+- **Cierre de los 12 FAILs misceláneos de lexer/parser/runtime (`z-lexer v0.1.6`, `z-parser v0.1.13`, `z-statements v0.2.14`, `z-functions v0.2.14`, `z-interpreter@780709e` `v0.4.39`, `z-run@376da85` `v0.1.20`, 45,592 PASS / 99.90% exacto, `TIMEOUT=0`, 0 CRASH)**: **+12 / 12 FAIL→PASS (100.0%)** vs `470da0f` (**0 regresiones**, **0 FAILs misceláneos** restantes en todo Test262; solo quedan 47 FAILs estructurados: 30 TCO, 14 decorators, 3 `z-regex`): Unicode 15.1.0 `Other_ID_Continue` (`U+30FB`, `U+FF65`) en `z-lexer`, `UpdateExpression ** ExponentiationExpression` y `new tag\`tpl\`` en `z-parser`, `async [no LT] function` + claves `BigInt` en `ObjectPattern` + `parseBlockStatementWithContext` en `z-statements`, campos `get`/`set` antes de métodos generadores (`*a()`) y `/` como división tras `FunctionExpression`/`ClassExpression` en `z-functions`, y `TypeError` en `#x in <no-objeto>` en `z-interpreter`. Cierre al **100.0% absoluto** de **`language/identifiers` (268/268)** — **89 / 92 áreas de Test262 al 100.0%** (`26/28` en `test/language/`, `63/64` en `test/built-ins/`), con `language/expressions` en **99.84% [10,497/10,514]** y `language/statements` en **99.70% [8,838/8,865]**.
 
 Compared with the October v0.2.0 sweep, zero real PASS regressions reproduced.
 The lookbehind test `test/built-ins/RegExp/named-groups/lookbehind.js` remains a known gap: z-regex v0.9.6 does not support backward lookbehind with captures under `u` (`/(?<=(?<a>\w){3})f/u`).
 
-Input: `/tmp/sweep-43fc641.jsonl`.
+Input: `/tmp/sweep-780709e.jsonl`.
 Regenerate the committed report with:
 
 ```sh
-python3 report.py /tmp/sweep-43fc641.jsonl > REPORT.md
+python3 report.py /tmp/sweep-780709e.jsonl > REPORT.md
 ```
 
 ## Historical measurement: z-interpreter v0.1.0 / Zig 0.17.0

@@ -1,6 +1,6 @@
 # Test262 — z-* engine divergence report
 
-Total: 47381 tests | ran: 45639 | **PASS: 44603 (97.7% of those ran)** | FAIL: 1036 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
+Total: 47381 tests | ran: 45639 | **PASS: 45059 (98.7% of those ran)** | FAIL: 580 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
 
 
 ## Pass rate by area
@@ -80,17 +80,17 @@ Total: 47381 tests | ran: 45639 | **PASS: 44603 (97.7% of those ran)** | FAIL: 1
 | test/language/directive-prologue | 5 | 0 | 0 | 0 | 57 | 100.0% |
 | test/language/eval-code | 127 | 0 | 0 | 0 | 220 | 100.0% |
 | test/language/export | 3 | 0 | 0 | 0 | 0 | 100.0% |
-| test/language/expressions | 9887 | 627 | 0 | 0 | 588 | 94.0% |
+| test/language/expressions | 10341 | 173 | 0 | 0 | 588 | 98.4% |
 | test/language/function-code | 108 | 0 | 0 | 0 | 109 | 100.0% |
 | test/language/future-reserved-words | 48 | 0 | 0 | 0 | 7 | 100.0% |
 | test/language/global-code | 37 | 0 | 0 | 0 | 5 | 100.0% |
 | test/language/identifier-resolution | 9 | 0 | 0 | 0 | 5 | 100.0% |
 | test/language/identifiers | 264 | 4 | 0 | 0 | 0 | 98.5% |
-| test/language/import | 15 | 113 | 0 | 0 | 0 | 11.7% |
+| test/language/import | 16 | 112 | 0 | 0 | 0 | 12.5% |
 | test/language/keywords | 25 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/line-terminators | 41 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/literals | 520 | 0 | 0 | 0 | 14 | 100.0% |
-| test/language/module-code | 355 | 244 | 0 | 0 | 0 | 59.3% |
+| test/language/module-code | 356 | 243 | 0 | 0 | 0 | 59.4% |
 | test/language/punctuators | 11 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/reserved-words | 27 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/rest-parameters | 11 | 0 | 0 | 0 | 0 | 100.0% |
@@ -102,15 +102,15 @@ Total: 47381 tests | ran: 45639 | **PASS: 44603 (97.7% of those ran)** | FAIL: 1
 
 ## Top FAIL causes (normalized message)
 
-- **442x** `async incomplete: SyntaxError: UnexpectedToken`
-  - e.g.: `test/language/expressions/class/cpn-class-expr-accessors-computed-property-name-from-await-expression.js`
-- **298x** `SyntaxError: UnexpectedToken`
-  - e.g.: `test/language/expressions/dynamic-import/always-create-new-promise.js`
+- **192x** `SyntaxError: UnexpectedToken`
+  - e.g.: `test/language/expressions/dynamic-import/syntax/valid/nested-arrow-assignment-expression-import-defer-empty-str-is-valid-assign-expr.js`
 - **108x** `SyntaxError: MissingSemicolon`
   - e.g.: `test/language/import/import-attributes/json-extensibility-array.js`
+- **83x** `async incomplete: SyntaxError: UnexpectedToken`
+  - e.g.: `test/language/expressions/class/cpn-class-expr-accessors-computed-property-name-from-await-expression.js`
 - **80x** `Uncaught SyntaxError: The requested module '…' does not provide an export named '…'`
   - e.g.: `test/language/import/import-defer/deferred-namespace-object/exotic-object-behavior.js`
-- **27x** `async incomplete: SyntaxError: MissingSemicolon`
+- **26x** `async incomplete: SyntaxError: MissingSemicolon`
   - e.g.: `test/language/import/import-attributes/json-idempotency.js`
 - **22x** `Engine error: StackOverflow`
   - e.g.: `test/language/expressions/tco-pos.js`
@@ -122,18 +122,32 @@ Total: 47381 tests | ran: 45639 | **PASS: 44603 (97.7% of those ran)** | FAIL: 1
   - e.g.: `test/language/expressions/tagged-template/tco-call.js`
 - **8x** `Uncaught { message: Expected SameValue(«"undefined"», «"function"») to be true }`
   - e.g.: `test/built-ins/AbstractModuleSource/length.js`
+- **4x** `async incomplete: `
+  - e.g.: `test/language/module-code/top-level-await/dynamic-import-of-waiting-module.js`
 - **2x** `SyntaxError: InvalidUnicodeEscape`
   - e.g.: `test/language/identifiers/part-unicode-15.1.0-class-escaped.js`
 - **1x** `SyntaxError: UnterminatedRegex`
   - e.g.: `test/language/expressions/division/S11.5.2_A3_T1.5.js`
-- **1x** `async incomplete: Uncaught SyntaxError: Invalid or unexpected token in eval`
-  - e.g.: `test/language/expressions/dynamic-import/usage-from-eval.js`
+- **1x** `async incomplete: TestN:AsyncTestFailure:TestNError: TestNError: Expected SameValue(«"MissingSemicolon"», «"as`
+  - e.g.: `test/language/expressions/dynamic-import/import-fulfilled-member-of-errored-cycle.js`
 - **1x** `SyntaxError: InvalidExponentiationOperand`
   - e.g.: `test/language/expressions/exponentiation/exp-operator-precedence-update-expression-semantics.js`
 - **1x** `Uncaught { message: Expected SameValue(«null», «null») to be false }`
   - e.g.: `test/language/expressions/in/private-field-rhs-non-object.js`
+- **1x** `async incomplete: TestN:AsyncTestFailure:SyntaxError: The requested module '…' does not provide an export name`
+  - e.g.: `test/language/import/import-defer/errors/module-throws/defer-import-after-evaluation.js`
+- **1x** `async incomplete: Uncaught SyntaxError: The requested module '…' does not provide an export named '…'`
+  - e.g.: `test/language/import/import-defer/errors/module-throws/third-party-evaluation-after-defer-import.js`
+- **1x** `async incomplete: Uncaught SyntaxError: Identifier '…' has already been declared`
+  - e.g.: `test/language/import/import-defer/evaluation-top-level-await/flattening-order/main.js`
+- **1x** `async incomplete: TestN:AsyncTestFailure:TestNError: TestNError: ./import-source-binding-name-N_FIXTURE.js: Pr`
+  - e.g.: `test/language/module-code/source-phase-import/import-source.js`
 - **1x** `async incomplete: Uncaught ReferenceError: await is not defined`
   - e.g.: `test/language/module-code/top-level-await/await-expr-regexp.js`
+- **1x** `async incomplete: TestN:AsyncTestFailure:TestNError: TestNError: Expected true but got false`
+  - e.g.: `test/language/module-code/top-level-await/dynamic-import-rejection.js`
+- **1x** `async incomplete: TestN:AsyncTestFailure:SyntaxError: MissingSemicolon`
+  - e.g.: `test/language/module-code/top-level-await/dynamic-import-resolution.js`
 - **1x** `Uncaught { message: Expected a ReferenceError to be thrown but no exception was thrown at all }`
   - e.g.: `test/language/statements/async-function/syntax-declaration-no-line-terminator.js`
 - **1x** `Uncaught SyntaxError: Invalid regular expression: /(?<=a(?=([^a]{N})d)\w{N})\w\w/`
@@ -145,28 +159,28 @@ Total: 47381 tests | ran: 45639 | **PASS: 44603 (97.7% of those ran)** | FAIL: 1
 
 ## Top features present in FAILs
 
-- 604x dynamic-import
 - 258x top-level-await
-- 152x import-defer
+- 151x import-defer
+- 149x dynamic-import
 - 98x source-phase-imports
-- 81x import-attributes
-- 57x async-iteration
 - 55x class
 - 41x source-phase-imports-module-source
 - 30x tail-call-optimization
-- 18x Symbol
-- 16x Symbol.toStringTag
+- 24x async-iteration
+- 22x import-attributes
 - 14x decorators
-- 12x json-modules
+- 11x json-modules
 - 9x computed-property-names
 - 6x class-fields-public
-- 6x import-text
-- 6x export-star-as-namespace-from-module
 - 5x class-static-fields-public
-- 5x BigInt
+- 5x import-text
 - 5x immutable-arraybuffer
 - 5x import-bytes
-- 4x Symbol.iterator
-- 3x generators
-- 3x Proxy
 - 3x class-fields-private
+- 3x globalThis
+- 3x promise-with-resolvers
+- 3x explicit-resource-management
+- 2x coalesce-expression
+- 2x regexp-lookbehind
+- 1x exponentiation
+- 1x class-fields-private-in

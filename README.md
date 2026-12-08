@@ -23,9 +23,9 @@ The suite is cloned separately (`git clone --depth 1 https://github.com/tc39/tes
 Use the capped ReleaseFast recipe below for measurements comparable to the
 historical baseline; a default Debug binary or an uncapped sweep changes results.
 
-## Current measurement: z-interpreter@a5a8103 (v0.4.35 + ES Modules Core M0+M1) / Zig 0.17.0
+## Current measurement: z-interpreter@43fc641 (v0.4.36 + Dynamic `import()` M2) / Zig 0.17.0
 
-The **2026-12-08** ReleaseFast sweep uses **z-interpreter** (`a5a8103`, `v0.4.35`), **z-run** (`1217e15`, `v0.1.16`), and package cascade: **z-regex v0.9.6**, **z-lexer v0.1.5**, **z-string v0.4.6**, **z-parser v0.1.8**, **z-statements v0.2.9**, **z-functions v0.2.9**, **z-array v0.2.2**, **z-object v0.2.3**, **z-buffer v0.2.0**, **z-value v0.1.14**, **z-json v0.2.1**, **z-yaml v0.3.1**, **z-toml v0.3.1**, **z-voca v0.2.1**, **z-args v0.2.0**, and **z-temporal v0.2.9** (`913675a`).
+The **2026-12-08** ReleaseFast sweep uses **z-interpreter** (`43fc641`, `v0.4.36`), **z-run** (`bb97302`, `v0.1.17`), and package cascade: **z-regex v0.9.6**, **z-lexer v0.1.5**, **z-string v0.4.6**, **z-parser v0.1.9**, **z-statements v0.2.10**, **z-functions v0.2.10**, **z-array v0.2.2**, **z-object v0.2.3**, **z-buffer v0.2.0**, **z-value v0.1.14**, **z-json v0.2.1**, **z-yaml v0.3.1**, **z-toml v0.3.1**, **z-voca v0.2.1**, **z-args v0.2.0**, and **z-temporal v0.2.9** (`913675a`).
 Test262 checkout: `9e61c12835c5e4a3bdba93850427e6742c4f64c4`.
 Scope: `test/language test/built-ins`, 3 workers, 5-second timeout and a
 2 GiB per-process address-space cap. `runner.py` caches harness preloads per
@@ -35,15 +35,15 @@ fixtures and raw line terminators.
 
 | Result | Count |
 |---|---:|
-| PASS | 44,603 |
-| FAIL | 1,036 |
+| PASS | 45,059 |
+| FAIL | 580 |
 | CRASH | 0 |
 | TIMEOUT | 0 |
 | SKIP | 1,742 |
 | Total | 47,381 |
 | Executed | 45,639 |
 
-Pass rate: **97.73% of executed tests** (44,603 / 45,639; **97.7%** in `REPORT.md`, up +139 FAIL→PASS from `3423923` / +202 FAIL→PASS from `06c0930` / +377 FAIL→PASS from `702848e` / +447 FAIL→PASS from `550e832` / +607 PASS from `ed1d435` / +1,102 PASS from `31c7c43` / +2,562 PASS from `v0.4.19`, **0 CRASH**, **0 TIMEOUT**, **0 regresiones**). Key consolidation milestones across this progression:
+Pass rate: **98.73% of executed tests** (45,059 / 45,639; **98.7%** in `REPORT.md`, up +456 FAIL→PASS from `a5a8103` / +595 FAIL→PASS from `3423923` / +658 FAIL→PASS from `06c0930` / +833 FAIL→PASS from `702848e` / +903 FAIL→PASS from `550e832` / +1,063 PASS from `ed1d435` / +1,558 PASS from `31c7c43` / +3,018 PASS from `v0.4.19`, **0 CRASH**, **0 TIMEOUT**, **0 regresiones**). Key consolidation milestones across this progression:
 - **Bytecode VM**: JSValue 16B execution loop (fib 1.02s vs tree-walker 6.3s).
 - **Temporal 100.0% absolute**: 4,603 PASS / 0 FAIL in `test/built-ins/Temporal/` (4,611 / 4,611 including the 8 `Date.prototype.toTemporalInstant` tests; zero failures remaining).
 - **Object & Array conformance**: E3/E4 conformance consolidated with zero generic array regressions.
@@ -85,15 +85,16 @@ Pass rate: **97.73% of executed tests** (44,603 / 45,639; **97.7%** in `REPORT.m
 - **Fase B5 — Multi-Realm + `$262.createRealm()` (`z-interpreter@06c0930` `v0.4.32`, `z-run v0.1.14`, 44,401 PASS / 97.29% [97.3% en REPORT.md], `TIMEOUT=0`, 0 CRASH)**: Cierre de **175/175 (100.0% absoluto)** de todos los tests cross-realm no-`ShadowRealm` de Test262 (+175 FAIL→PASS vs `702848e`, **0 regresiones**, **0 cambios en repos externos**): arquitectura *Active Realm Swap* (`src/realm.zig`, cero overhead single-realm), 53 constructores intrínsecos registrados en `ctor_intrinsics` para `GetPrototypeFromConstructor` O(1) inmune a mutación de globales, `GetFunctionRealm` recursivo sobre `Proxy` y `BoundFunction`, 15 well-known symbols compartidos a nivel de agente, acceso/escritura/borrado/descriptores/IC sobre cualquier `globalThis` de cualquier realm, `ArraySpeciesCreate` ECMA-262 9.4.2.3 paso 6, errores post-cuerpo de constructores derivados en el realm del caller (10.2.2 pasos 11-15), `$262.{global,createRealm,gc}`, y **34 áreas nuevas cerradas al 100.0% absoluto** (`Object` 3,400/3,400, `Array` 3,045/3,045, `String` 1,220/1,220, `Promise` 726/726, `TypedArrayConstructors` 722/722, `Date` 594/594, `DataView` 561/561, `Iterator` 514/514, `Set` 382/382, `Number` 340/340, `ArrayBuffer` 221/221, `Map` 203/203, `JSON` 165/165, `WeakMap` 141/141, `SharedArrayBuffer` 104/104, `AsyncDisposableStack` 104/104, `Symbol` 96/96, `NativeErrors` 94/94, `Error` 93/93, `DisposableStack` 93/93, `WeakSet` 85/85, `BigInt` 77/77, `decodeURI` 55/55, `Boolean` 51/51, `FinalizationRegistry` 47/47, `WeakRef` 29/29, `AggregateError` 25/25, `GeneratorFunction` 23/23, `AsyncGeneratorFunction` 23/23, `SuppressedError` 22/22, `AsyncFunction` 18/18, `ThrowTypeError` 14/14, `language/eval-code` 127/127, `language/types` 104/104; además `Proxy` 299/300 = 99.7%, `RegExp` 1,875/1,878 = 99.8%, `Function` 419/421 = 99.5%).
 - **Fase B6 — Stage 3 `ShadowRealm` (`z-interpreter@3423923` `v0.4.34`, `z-run v0.1.15`, 44,464 PASS / 97.43% [97.4% en REPORT.md], `TIMEOUT=0`, 0 CRASH)**: Cierre de **63/64 (98.4%, 100% de todos los tests ejecutables; el único FAIL restante es `import-value.js` por ruta `/tmp` de fixture en `runner.py`)** en `built-ins/ShadowRealm` (+63 FAIL→PASS vs `06c0930`, **0 regresiones**, **0 cambios en repos externos**): reutilización directa de `src/realm.zig` vía `createRealmRecord()` + `ObjectSlots.shadow_realm`, `ShadowRealm` constructor/prototype/`@@toStringTag`, `PerformShadowRealmEval` en 2 fases (`SyntaxError` en `callerRealm` para parse/early errors; `TypeError` en `callerRealm` para excepciones en runtime; scope léxico fresco por evaluación sin modo estricto condicional), `WrappedFunction` exotic objects rastreados en GC (`WrappedFnCtx` + `CopyNameAndLength` + `GetWrappedValue` + prototipo y `TypeError` del `callerRealm` + proxies revocados + múltiples realms hermanos/anidados), `ShadowRealm.prototype.importValue` con `ToString(specifier)` síncrono y caché de módulos por realm, fix de accessors heredados en `globalThis.__proto__ = ...`, y borrado de entradas `statics` en `delete f.name`/`delete f.length`.
 - **Fases M0 + M1 — Infraestructura `--preload`/`--module`/`--script` + ES Modules Core (`z-parser v0.1.8`, `z-statements v0.2.9`, `z-functions v0.2.9`, `z-interpreter@a5a8103` `v0.4.35`, `z-run@1217e15` `v0.1.16`, 44,603 PASS / 97.73% [97.7% en REPORT.md], `TIMEOUT=0`, 0 CRASH)**: **+139 FAIL→PASS** vs `3423923` (**0 regresiones**): runner con caché de harness vía `--preload` y ejecución directa en disco (`newline=""`, `--module`/`--script`), cargador de módulos en 3 fases (`Load Graph → Link → Evaluate`), bindings indirectos vivos (`Environment.indirect_bindings` + soporte en Bytecode VM) con ciclos/self-imports y TDZ, `Module Namespace Exotic Object` completo (ECMA-262 10.4.6 + `for-in`/`super` TDZ), `import.meta`, `export * as <ModuleExportName>`, nombres de export/import string ES2022, `import {} from '...'`, `export default function/class` hoisting/binding local y detección de star-exports ambiguos. Cierre al **100.0% absoluto** de **`built-ins/Function` (421/421)**, **`built-ins/Proxy` (300/300)**, **`built-ins/ShadowRealm` (64/64)**, **`language/expressions/import.meta` (22/22)** y **`language/module-code/namespace` (38/38)** — dejando **66 de las 68 áreas de `test/built-ins/` al 100.0%** (solo restan `RegExp` 99.8% [3 FAILs de `z-regex`] y `AbstractModuleSource` 0/8).
+- **Fase M2 — Dynamic `import()` + ES2025 `options`/`with` (`z-parser v0.1.9`, `z-statements v0.2.10`, `z-functions v0.2.10`, `z-interpreter@43fc641` `v0.4.36`, `z-run@bb97302` `v0.1.17`, 45,059 PASS / 98.73% [98.7% en REPORT.md], `TIMEOUT=0`, 0 CRASH)**: **+456 FAIL→PASS** vs `a5a8103` (**0 regresiones**, cruzando el **98.7%+** con solo **580 FAILs** restantes en todo Test262): gramática `ImportCall` (`import(specifier[, options])` con coma final opcional, rechazo de `new import(...)`, `import()`, `import(...x)`, 3+ args y LHS), `EvaluateImportCall` ECMA-262 13.3.10.1 + 13.3.10.1.1 (resolución léxica de referrer vía `env.resolveModuleRecord()`, evaluación síncrona de `specifier`/`options`, `ToString` y validación de atributos `options.with` bajo `IfAbruptRejectPromise`, microtask FIFO `dynamicImportJob`, soporte `{ type: 'json' }` y `{ type: 'text' }`, limpieza de módulos sin enlazar ante errores de parse/link, caché de `ModuleRecord.eval_error` [`.errored`] rastreado en GC, y early errors `LexicallyDeclaredNames`/`VarDeclaredNames` en `ModuleBody` 16.2.1.1). Cierre al **100.0% absoluto** de **`dynamic-import` core (`395/395`)**, **`dynamic-import/import-attributes` (`59/59`)** y **`module-code/verify-dfs.js`** (`language/expressions` sube a **`98.4%` [10,341/10,514]**).
 
 Compared with the October v0.2.0 sweep, zero real PASS regressions reproduced.
 The lookbehind test `test/built-ins/RegExp/named-groups/lookbehind.js` remains a known gap: z-regex v0.9.6 does not support backward lookbehind with captures under `u` (`/(?<=(?<a>\w){3})f/u`).
 
-Input: `/tmp/sweep-a5a8103.jsonl`.
+Input: `/tmp/sweep-43fc641.jsonl`.
 Regenerate the committed report with:
 
 ```sh
-python3 report.py /tmp/sweep-a5a8103.jsonl > REPORT.md
+python3 report.py /tmp/sweep-43fc641.jsonl > REPORT.md
 ```
 
 ## Historical measurement: z-interpreter v0.1.0 / Zig 0.17.0

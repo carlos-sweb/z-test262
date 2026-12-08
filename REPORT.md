@@ -1,6 +1,6 @@
 # Test262 — z-* engine divergence report
 
-Total: 47381 tests | ran: 45639 | **PASS: 44401 (97.3% of those ran)** | FAIL: 1238 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
+Total: 47381 tests | ran: 45639 | **PASS: 44464 (97.4% of those ran)** | FAIL: 1175 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
 
 
 ## Pass rate by area
@@ -46,7 +46,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 44401 (97.3% of those ran)** | FAIL: 1
 | test/built-ins/RegExpStringIteratorPrototype | 17 | 0 | 0 | 0 | 0 | 100.0% |
 | test/built-ins/Set | 382 | 0 | 0 | 0 | 1 | 100.0% |
 | test/built-ins/SetIteratorPrototype | 11 | 0 | 0 | 0 | 0 | 100.0% |
-| test/built-ins/ShadowRealm | 0 | 64 | 0 | 0 | 0 | 0.0% |
+| test/built-ins/ShadowRealm | 63 | 1 | 0 | 0 | 0 | 98.4% |
 | test/built-ins/SharedArrayBuffer | 104 | 0 | 0 | 0 | 0 | 100.0% |
 | test/built-ins/String | 1220 | 0 | 0 | 0 | 3 | 100.0% |
 | test/built-ins/StringIteratorPrototype | 7 | 0 | 0 | 0 | 0 | 100.0% |
@@ -108,8 +108,6 @@ Total: 47381 tests | ran: 45639 | **PASS: 44401 (97.3% of those ran)** | FAIL: 1
   - e.g.: `test/language/expressions/dynamic-import/always-create-new-promise.js`
 - **109x** `SyntaxError: MissingSemicolon`
   - e.g.: `test/language/import/import-attributes/json-extensibility-array.js`
-- **57x** `Uncaught ReferenceError: ShadowRealm is not defined`
-  - e.g.: `test/built-ins/ShadowRealm/extensibility.js`
 - **22x** `Engine error: StackOverflow`
   - e.g.: `test/language/expressions/tco-pos.js`
 - **16x** `SyntaxError: UnexpectedCharacter`
@@ -124,14 +122,10 @@ Total: 47381 tests | ran: 45639 | **PASS: 44401 (97.3% of those ran)** | FAIL: 1
   - e.g.: `test/language/module-code/eval-this.js`
 - **8x** `Uncaught { message: Expected SameValue(«"undefined"», «"function"») to be true }`
   - e.g.: `test/built-ins/AbstractModuleSource/length.js`
-- **4x** `async incomplete: Uncaught ReferenceError: ShadowRealm is not defined`
-  - e.g.: `test/built-ins/ShadowRealm/prototype/importValue/import-value.js`
 - **2x** `SyntaxError: InvalidUnicodeEscape`
   - e.g.: `test/language/identifiers/part-unicode-15.1.0-class-escaped.js`
 - **2x** `Uncaught { message: Conforms to NativeFunction Syntax: "function\n// a\nf\n// b\n(\n// c\nx\n// d\n,\n// e\ny\`
   - e.g.: `test/built-ins/Function/prototype/toString/line-terminator-normalisation-CR-LF.js`
-- **2x** `Uncaught { message: This test must fail if ShadowRealm is not a function Expected SameValue(«"undefined"», «"f`
-  - e.g.: `test/built-ins/ShadowRealm/constructor.js`
 - **1x** `SyntaxError: UnterminatedRegex`
   - e.g.: `test/language/expressions/division/S11.5.2_A3_T1.5.js`
 - **1x** `async incomplete: Uncaught SyntaxError: Invalid or unexpected token in eval`
@@ -140,28 +134,34 @@ Total: 47381 tests | ran: 45639 | **PASS: 44401 (97.3% of those ran)** | FAIL: 1
   - e.g.: `test/language/expressions/exponentiation/exp-operator-precedence-update-expression-semantics.js`
 - **1x** `Uncaught { message: Expected SameValue(«null», «null») to be false }`
   - e.g.: `test/language/expressions/in/private-field-rhs-non-object.js`
-- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmpNuNlour.js`
+- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmplNhdibja.js`
   - e.g.: `test/language/import/import-defer/deferred-namespace-object/exotic-object-behavior.js`
-- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmpNlerNlv.js`
+- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmpbNnuNe.js`
   - e.g.: `test/language/import/import-defer/deferred-namespace-object/reexport-deferred-ns-evaluation.js`
-- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmpNcNiN.js`
+- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmpsNjNhqNe.js`
   - e.g.: `test/language/import/import-defer/deferred-namespace-object/to-string-tag.js`
-- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmpNejxiiqN.js`
+- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmpxNkNyhp.js`
   - e.g.: `test/language/import/import-defer/errors/get-self-while-evaluating.js`
-- **1x** `async incomplete: Uncaught Error: Cannot find module '…' imported from /tmp/tmpttmxcN.js`
+- **1x** `async incomplete: Uncaught Error: Cannot find module '…' imported from /tmp/tmpkNo_cdeN.js`
   - e.g.: `test/language/import/import-defer/errors/get-other-while-dep-evaluating-async/main.js`
-- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmpbNnNcm.js`
+- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmp_NxNhxfs.js`
   - e.g.: `test/language/import/import-defer/errors/get-other-while-dep-evaluating/main.js`
-- **1x** `async incomplete: Uncaught Error: Cannot find module '…' imported from /tmp/tmpoNavuN_.js`
+- **1x** `async incomplete: Uncaught Error: Cannot find module '…' imported from /tmp/tmpyNvzuNx.js`
   - e.g.: `test/language/import/import-defer/errors/get-other-while-evaluating-async/main.js`
-- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmpqerNukNx.js`
+- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmpinvNuqyg.js`
   - e.g.: `test/language/import/import-defer/errors/get-other-while-evaluating/main.js`
-- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmpturNlwNv.js`
+- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmpNserNdNc.js`
   - e.g.: `test/language/import/import-defer/errors/get-self-while-defer-evaluating/main.js`
-- **1x** `async incomplete: Uncaught Error: Cannot find module '…' imported from /tmp/tmpffNlN.js`
+- **1x** `async incomplete: Uncaught Error: Cannot find module '…' imported from /tmp/tmpNuNhNqbz.js`
   - e.g.: `test/language/import/import-defer/errors/get-self-while-evaluating-async/main.js`
-- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmpaztctN_N.js`
+- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmpmlstupgN.js`
   - e.g.: `test/language/import/import-defer/errors/module-throws/trigger-evaluation.js`
+- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmp_nNfwpw.js`
+  - e.g.: `test/language/import/import-defer/evaluation-sync/import-defer-does-not-evaluate.js`
+- **1x** `Uncaught Error: Cannot find module '…' imported from /tmp/tmpfNlumhii.js`
+  - e.g.: `test/language/import/import-defer/evaluation-sync/module-imported-defer-and-eager.js`
+- **1x** `async incomplete: Uncaught Error: Cannot find module '…' imported from /tmp/tmpyNpNopst.js`
+  - e.g.: `test/language/import/import-defer/evaluation-top-level-await/flattening-order/main.js`
 
 ## Top features present in FAILs
 
@@ -170,14 +170,13 @@ Total: 47381 tests | ran: 45639 | **PASS: 44401 (97.3% of those ran)** | FAIL: 1
 - 154x import-defer
 - 98x source-phase-imports
 - 81x import-attributes
-- 64x ShadowRealm
 - 57x async-iteration
 - 55x class
 - 41x source-phase-imports-module-source
 - 30x tail-call-optimization
-- 26x Symbol.toStringTag
+- 25x Symbol.toStringTag
 - 24x Symbol
-- 20x Reflect
+- 17x Reflect
 - 15x export-star-as-namespace-from-module
 - 14x decorators
 - 12x json-modules
@@ -187,6 +186,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 44401 (97.3% of those ran)** | FAIL: 1
 - 9x arbitrary-module-namespace-names
 - 6x class-fields-public
 - 6x import.meta
-- 6x import-text
 - 6x Symbol.iterator
+- 6x import-text
 - 5x class-static-fields-public
+- 5x BigInt

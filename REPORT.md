@@ -1,13 +1,13 @@
 # Test262 — z-* engine divergence report
 
-Total: 47381 tests | ran: 45639 | **PASS: 45310 (99.3% of those ran)** | FAIL: 329 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
+Total: 47381 tests | ran: 45639 | **PASS: 45580 (99.9% of those ran)** | FAIL: 59 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
 
 
 ## Pass rate by area
 
 | area | pass | fail | crash | timeout | skip | % pass |
 |---|---|---|---|---|---|---|
-| test/built-ins/AbstractModuleSource | 0 | 8 | 0 | 0 | 0 | 0.0% |
+| test/built-ins/AbstractModuleSource | 8 | 0 | 0 | 0 | 0 | 100.0% |
 | test/built-ins/AggregateError | 25 | 0 | 0 | 0 | 0 | 100.0% |
 | test/built-ins/Array | 3045 | 0 | 0 | 0 | 36 | 100.0% |
 | test/built-ins/ArrayBuffer | 221 | 0 | 0 | 0 | 0 | 100.0% |
@@ -80,17 +80,17 @@ Total: 47381 tests | ran: 45639 | **PASS: 45310 (99.3% of those ran)** | FAIL: 3
 | test/language/directive-prologue | 5 | 0 | 0 | 0 | 57 | 100.0% |
 | test/language/eval-code | 127 | 0 | 0 | 0 | 220 | 100.0% |
 | test/language/export | 3 | 0 | 0 | 0 | 0 | 100.0% |
-| test/language/expressions | 10347 | 167 | 0 | 0 | 588 | 98.4% |
+| test/language/expressions | 10492 | 22 | 0 | 0 | 588 | 99.8% |
 | test/language/function-code | 108 | 0 | 0 | 0 | 109 | 100.0% |
 | test/language/future-reserved-words | 48 | 0 | 0 | 0 | 7 | 100.0% |
 | test/language/global-code | 37 | 0 | 0 | 0 | 5 | 100.0% |
 | test/language/identifier-resolution | 9 | 0 | 0 | 0 | 5 | 100.0% |
 | test/language/identifiers | 264 | 4 | 0 | 0 | 0 | 98.5% |
-| test/language/import | 16 | 112 | 0 | 0 | 0 | 12.5% |
+| test/language/import | 128 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/keywords | 25 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/line-terminators | 41 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/literals | 520 | 0 | 0 | 0 | 14 | 100.0% |
-| test/language/module-code | 594 | 5 | 0 | 0 | 0 | 99.2% |
+| test/language/module-code | 599 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/punctuators | 11 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/reserved-words | 27 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/rest-parameters | 11 | 0 | 0 | 0 | 0 | 100.0% |
@@ -102,24 +102,14 @@ Total: 47381 tests | ran: 45639 | **PASS: 45310 (99.3% of those ran)** | FAIL: 3
 
 ## Top FAIL causes (normalized message)
 
-- **84x** `SyntaxError: UnexpectedToken`
-  - e.g.: `test/language/expressions/dynamic-import/syntax/valid/nested-arrow-assignment-expression-import-defer-empty-str-is-valid-assign-expr.js`
-- **80x** `Uncaught SyntaxError: The requested module '…' does not provide an export named '…'`
-  - e.g.: `test/language/import/import-defer/deferred-namespace-object/exotic-object-behavior.js`
-- **69x** `async incomplete: SyntaxError: UnexpectedToken`
-  - e.g.: `test/language/expressions/dynamic-import/catch/nested-arrow-import-catch-import-defer-specifier-tostring-abrupt-rejects.js`
 - **22x** `Engine error: StackOverflow`
   - e.g.: `test/language/expressions/tco-pos.js`
-- **22x** `SyntaxError: MissingSemicolon`
-  - e.g.: `test/language/import/import-attributes/json-extensibility-array.js`
 - **16x** `SyntaxError: UnexpectedCharacter`
   - e.g.: `test/language/expressions/class/decorator/syntax/class-valid/decorator-member-expr-private-identifier.js`
 - **8x** `Uncaught RangeError: Maximum call stack size exceeded`
   - e.g.: `test/language/expressions/tagged-template/tco-call.js`
-- **8x** `Uncaught { message: Expected SameValue(«"undefined"», «"function"») to be true }`
-  - e.g.: `test/built-ins/AbstractModuleSource/length.js`
-- **7x** `async incomplete: Uncaught SyntaxError: The requested module '…' does not provide an export named '…'`
-  - e.g.: `test/language/import/import-defer/errors/get-other-while-dep-evaluating-async/main.js`
+- **4x** `SyntaxError: UnexpectedToken`
+  - e.g.: `test/language/expressions/object/literal-property-name-bigint.js`
 - **2x** `SyntaxError: InvalidUnicodeEscape`
   - e.g.: `test/language/identifiers/part-unicode-15.1.0-class-escaped.js`
 - **1x** `SyntaxError: UnterminatedRegex`
@@ -128,14 +118,6 @@ Total: 47381 tests | ran: 45639 | **PASS: 45310 (99.3% of those ran)** | FAIL: 3
   - e.g.: `test/language/expressions/exponentiation/exp-operator-precedence-update-expression-semantics.js`
 - **1x** `Uncaught { message: Expected SameValue(«null», «null») to be false }`
   - e.g.: `test/language/expressions/in/private-field-rhs-non-object.js`
-- **1x** `async incomplete: SyntaxError: MissingSemicolon`
-  - e.g.: `test/language/import/import-attributes/json-idempotency.js`
-- **1x** `async incomplete: TestN:AsyncTestFailure:SyntaxError: The requested module '…' does not provide an export name`
-  - e.g.: `test/language/import/import-defer/errors/module-throws/defer-import-after-evaluation.js`
-- **1x** `async incomplete: Uncaught SyntaxError: Identifier '…' has already been declared`
-  - e.g.: `test/language/import/import-defer/evaluation-top-level-await/flattening-order/main.js`
-- **1x** `async incomplete: TestN:AsyncTestFailure:TestNError: TestNError: ./import-source-binding-name-N_FIXTURE.js: Pr`
-  - e.g.: `test/language/module-code/source-phase-import/import-source.js`
 - **1x** `Uncaught { message: Expected a ReferenceError to be thrown but no exception was thrown at all }`
   - e.g.: `test/language/statements/async-function/syntax-declaration-no-line-terminator.js`
 - **1x** `Uncaught SyntaxError: Invalid regular expression: /(?<=a(?=([^a]{N})d)\w{N})\w\w/`
@@ -147,23 +129,11 @@ Total: 47381 tests | ran: 45639 | **PASS: 45310 (99.3% of those ran)** | FAIL: 3
 
 ## Top features present in FAILs
 
-- 151x import-defer
-- 141x dynamic-import
-- 98x source-phase-imports
-- 41x source-phase-imports-module-source
 - 30x tail-call-optimization
-- 22x import-attributes
 - 19x class
 - 14x decorators
-- 12x async-iteration
-- 11x top-level-await
-- 11x json-modules
-- 5x import-text
-- 5x immutable-arraybuffer
-- 5x import-bytes
 - 3x class-fields-private
 - 2x coalesce-expression
-- 2x globalThis
 - 2x class-fields-public
 - 2x regexp-lookbehind
 - 1x exponentiation
@@ -171,4 +141,6 @@ Total: 47381 tests | ran: 45639 | **PASS: 45310 (99.3% of those ran)** | FAIL: 3
 - 1x BigInt
 - 1x destructuring-binding
 - 1x let
-- 1x nonextensible-applies-to-private
+- 1x class-static-fields-public
+- 1x generators
+- 1x regexp-named-groups

@@ -55,13 +55,15 @@ for area in sorted(areas):
     pct = 100.0 * c["PASS"] / a_ran if a_ran else 0
     out.append(f"| {area} | {c['PASS']} | {c['FAIL']} | {c['CRASH']} | {c['TIMEOUT']} | {c['SKIP']} | {pct:.1f}% |")
 
-out.append("\n## Top FAIL causes (normalized message)\n")
-for reason, n in fail_reasons.most_common(30):
-    out.append(f"- **{n}x** `{reason or '(no message)'}`\n  - e.g.: `{examples.get(reason, '')}`")
+if fail_reasons:
+    out.append("\n## Top FAIL causes (normalized message)\n")
+    for reason, n in fail_reasons.most_common(30):
+        out.append(f"- **{n}x** `{reason or '(no message)'}`\n  - e.g.: `{examples.get(reason, '')}`")
 
-out.append("\n## Top features present in FAILs\n")
-for feat, n in fail_features.most_common(25):
-    out.append(f"- {n}x {feat}")
+if fail_features:
+    out.append("\n## Top features present in FAILs\n")
+    for feat, n in fail_features.most_common(25):
+        out.append(f"- {n}x {feat}")
 
 if crash_reasons:
     out.append("\n## CRASHES (the most severe)\n")

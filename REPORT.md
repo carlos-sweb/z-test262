@@ -99,9 +99,3 @@ Total: 47381 tests | ran: 45639 | **PASS: 45639 (100.0% of those ran)** | FAIL: 
 | test/language/statements | 8865 | 0 | 0 | 0 | 472 | 100.0% |
 | test/language/types | 104 | 0 | 0 | 0 | 9 | 100.0% |
 | test/language/white-space | 67 | 0 | 0 | 0 | 0 | 100.0% |
-
-## Top FAIL causes (normalized message)
-
-
-## Top features present in FAILs
-

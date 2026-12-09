@@ -1,6 +1,6 @@
 # Test262 — z-* engine divergence report
 
-Total: 47381 tests | ran: 45639 | **PASS: 45592 (99.9% of those ran)** | FAIL: 47 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
+Total: 47381 tests | ran: 45639 | **PASS: 45606 (99.9% of those ran)** | FAIL: 33 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
 
 
 ## Pass rate by area
@@ -80,7 +80,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 45592 (99.9% of those ran)** | FAIL: 4
 | test/language/directive-prologue | 5 | 0 | 0 | 0 | 57 | 100.0% |
 | test/language/eval-code | 127 | 0 | 0 | 0 | 220 | 100.0% |
 | test/language/export | 3 | 0 | 0 | 0 | 0 | 100.0% |
-| test/language/expressions | 10497 | 17 | 0 | 0 | 588 | 99.8% |
+| test/language/expressions | 10502 | 12 | 0 | 0 | 588 | 99.9% |
 | test/language/function-code | 108 | 0 | 0 | 0 | 109 | 100.0% |
 | test/language/future-reserved-words | 48 | 0 | 0 | 0 | 7 | 100.0% |
 | test/language/global-code | 37 | 0 | 0 | 0 | 5 | 100.0% |
@@ -96,7 +96,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 45592 (99.9% of those ran)** | FAIL: 4
 | test/language/rest-parameters | 11 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/source-text | 1 | 0 | 0 | 0 | 0 | 100.0% |
 | test/language/statementList | 80 | 0 | 0 | 0 | 0 | 100.0% |
-| test/language/statements | 8838 | 27 | 0 | 0 | 472 | 99.7% |
+| test/language/statements | 8847 | 18 | 0 | 0 | 472 | 99.8% |
 | test/language/types | 104 | 0 | 0 | 0 | 9 | 100.0% |
 | test/language/white-space | 67 | 0 | 0 | 0 | 0 | 100.0% |
 
@@ -104,8 +104,6 @@ Total: 47381 tests | ran: 45639 | **PASS: 45592 (99.9% of those ran)** | FAIL: 4
 
 - **22x** `Engine error: StackOverflow`
   - e.g.: `test/language/expressions/tco-pos.js`
-- **14x** `SyntaxError: UnexpectedCharacter`
-  - e.g.: `test/language/expressions/class/decorator/syntax/class-valid/decorator-member-expr-private-identifier.js`
 - **8x** `Uncaught RangeError: Maximum call stack size exceeded`
   - e.g.: `test/language/expressions/tagged-template/tco-call.js`
 - **1x** `Uncaught SyntaxError: Invalid regular expression: /(?<=a(?=([^a]{N})d)\w{N})\w\w/`
@@ -118,8 +116,6 @@ Total: 47381 tests | ran: 45639 | **PASS: 45592 (99.9% of those ran)** | FAIL: 4
 ## Top features present in FAILs
 
 - 30x tail-call-optimization
-- 14x class
-- 14x decorators
 - 2x coalesce-expression
 - 2x regexp-lookbehind
 - 1x regexp-named-groups

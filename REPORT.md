@@ -1,6 +1,6 @@
 # Test262 — z-* engine divergence report
 
-Total: 47381 tests | ran: 45639 | **PASS: 45636 (100.0% of those ran)** | FAIL: 3 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
+Total: 47381 tests | ran: 45639 | **PASS: 45639 (100.0% of those ran)** | FAIL: 0 | CRASH: 0 | TIMEOUT: 0 | SKIP (by design): 1742
 
 
 ## Pass rate by area
@@ -42,7 +42,7 @@ Total: 47381 tests | ran: 45639 | **PASS: 45636 (100.0% of those ran)** | FAIL: 
 | test/built-ins/Promise | 726 | 0 | 0 | 0 | 3 | 100.0% |
 | test/built-ins/Proxy | 300 | 0 | 0 | 0 | 11 | 100.0% |
 | test/built-ins/Reflect | 153 | 0 | 0 | 0 | 0 | 100.0% |
-| test/built-ins/RegExp | 1875 | 3 | 0 | 0 | 1 | 99.8% |
+| test/built-ins/RegExp | 1878 | 0 | 0 | 0 | 1 | 100.0% |
 | test/built-ins/RegExpStringIteratorPrototype | 17 | 0 | 0 | 0 | 0 | 100.0% |
 | test/built-ins/Set | 382 | 0 | 0 | 0 | 1 | 100.0% |
 | test/built-ins/SetIteratorPrototype | 11 | 0 | 0 | 0 | 0 | 100.0% |
@@ -102,14 +102,6 @@ Total: 47381 tests | ran: 45639 | **PASS: 45636 (100.0% of those ran)** | FAIL: 
 
 ## Top FAIL causes (normalized message)
 
-- **1x** `Uncaught SyntaxError: Invalid regular expression: /(?<=a(?=([^a]{N})d)\w{N})\w\w/`
-  - e.g.: `test/built-ins/RegExp/lookBehind/nested-lookaround.js`
-- **1x** `Uncaught SyntaxError: Invalid regular expression: /(?<=(?<a>\w){N})f/`
-  - e.g.: `test/built-ins/RegExp/named-groups/lookbehind.js`
-- **1x** `Uncaught { message: The result of evaluating (e instanceof SyntaxError) is expected to be true Expected SameVa`
-  - e.g.: `test/built-ins/RegExp/S15.10.4.1_A9_T3.js`
 
 ## Top features present in FAILs
 
-- 2x regexp-lookbehind
-- 1x regexp-named-groups

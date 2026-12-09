@@ -23,9 +23,9 @@ The suite is cloned separately (`git clone --depth 1 https://github.com/tc39/tes
 Use the capped ReleaseFast recipe below for measurements comparable to the
 historical baseline; a default Debug binary or an uncapped sweep changes results.
 
-## Current measurement: z-interpreter@074e9bd (v0.4.41 + ES2015 Proper Tail Calls / 100.0% `test/language/`) / Zig 0.17.0
+## Current measurement: z-interpreter@ee4ec8d (v0.4.42 + z-regex v0.9.7 / 100.000% Test262) / Zig 0.17.0
 
-The **2026-12-09** ReleaseFast sweep uses **z-interpreter** (`074e9bd`, `v0.4.41`), **z-run** (`1a1ec34`, `v0.1.22`), and package cascade: **z-regex v0.9.6**, **z-lexer v0.1.7**, **z-string v0.4.6**, **z-parser v0.1.14**, **z-statements v0.2.15**, **z-functions v0.2.15**, **z-array v0.2.2**, **z-object v0.2.3**, **z-buffer v0.2.0**, **z-value v0.1.14**, **z-json v0.2.1**, **z-yaml v0.3.1**, **z-toml v0.3.1**, **z-voca v0.2.1**, **z-args v0.2.0**, and **z-temporal v0.2.9** (`913675a`).
+The **2026-12-09** ReleaseFast sweep uses **z-interpreter** (`ee4ec8d`, `v0.4.42`), **z-run** (`66ea4ab`, `v0.1.23`), and package cascade: **z-regex v0.9.7**, **z-lexer v0.1.8**, **z-string v0.4.7**, **z-parser v0.1.15**, **z-statements v0.2.16**, **z-functions v0.2.16**, **z-array v0.2.2**, **z-object v0.2.3**, **z-buffer v0.2.0**, **z-value v0.1.15**, **z-json v0.2.2**, **z-yaml v0.3.2**, **z-toml v0.3.2**, **z-voca v0.2.2**, **z-args v0.2.0**, and **z-temporal v0.2.9** (`913675a`).
 Test262 checkout: `9e61c12835c5e4a3bdba93850427e6742c4f64c4`.
 Scope: `test/language test/built-ins`, 3 workers, 5-second timeout and a
 2 GiB per-process address-space cap. `runner.py` caches harness preloads per
@@ -35,15 +35,15 @@ fixtures and raw line terminators.
 
 | Result | Count |
 |---|---:|
-| PASS | 45,636 |
-| FAIL | 3 |
+| PASS | 45,639 |
+| FAIL | 0 |
 | CRASH | 0 |
 | TIMEOUT | 0 |
 | SKIP | 1,742 |
 | Total | 47,381 |
 | Executed | 45,639 |
 
-Pass rate: **99.993% of executed tests** (45,636 / 45,639; **100.0%** in `REPORT.md`, up +30 FAIL→PASS from `9093209` / +44 FAIL→PASS from `780709e` / +56 FAIL→PASS from `470da0f` / +326 FAIL→PASS from `2320967` / +577 FAIL→PASS from `43fc641` / +1,033 FAIL→PASS from `a5a8103` / +1,172 FAIL→PASS from `3423923` / +1,235 FAIL→PASS from `06c0930` / +1,410 FAIL→PASS from `702848e` / +1,480 FAIL→PASS from `550e832` / +1,640 PASS from `ed1d435` / +2,135 PASS from `31c7c43` / +3,595 PASS from `v0.4.19`, **0 CRASH**, **0 TIMEOUT**, **0 regresiones**). Key consolidation milestones across this progression:
+Pass rate: **100.000% of executed tests** (45,639 / 45,639, up +3 FAIL→PASS from `074e9bd` / +33 FAIL→PASS from `9093209` / +47 FAIL→PASS from `780709e` / +59 FAIL→PASS from `470da0f` / +329 FAIL→PASS from `2320967` / +580 FAIL→PASS from `43fc641` / +1,036 FAIL→PASS from `a5a8103` / +1,175 FAIL→PASS from `3423923` / +1,238 FAIL→PASS from `06c0930` / +1,413 FAIL→PASS from `702848e` / +1,483 FAIL→PASS from `550e832` / +1,643 PASS from `ed1d435` / +2,138 PASS from `31c7c43` / +3,598 PASS from `v0.4.19`, **0 FAIL**, **0 CRASH**, **0 TIMEOUT**, **0 regresiones**). Key consolidation milestones across this progression:
 - **Bytecode VM**: JSValue 16B execution loop (fib 1.02s vs tree-walker 6.3s).
 - **Temporal 100.0% absolute**: 4,603 PASS / 0 FAIL in `test/built-ins/Temporal/` (4,611 / 4,611 including the 8 `Date.prototype.toTemporalInstant` tests; zero failures remaining).
 - **Object & Array conformance**: E3/E4 conformance consolidated with zero generic array regressions.
@@ -91,15 +91,15 @@ Pass rate: **99.993% of executed tests** (45,636 / 45,639; **100.0%** in `REPORT
 - **Cierre de los 12 FAILs misceláneos de lexer/parser/runtime (`z-lexer v0.1.6`, `z-parser v0.1.13`, `z-statements v0.2.14`, `z-functions v0.2.14`, `z-interpreter@780709e` `v0.4.39`, `z-run@376da85` `v0.1.20`, 45,592 PASS / 99.90% exacto, `TIMEOUT=0`, 0 CRASH)**: **+12 / 12 FAIL→PASS (100.0%)** vs `470da0f` (**0 regresiones**, **0 FAILs misceláneos** restantes en todo Test262; solo quedan 47 FAILs estructurados: 30 TCO, 14 decorators, 3 `z-regex`): Unicode 15.1.0 `Other_ID_Continue` (`U+30FB`, `U+FF65`) en `z-lexer`, `UpdateExpression ** ExponentiationExpression` y `new tag\`tpl\`` en `z-parser`, `async [no LT] function` + claves `BigInt` en `ObjectPattern` + `parseBlockStatementWithContext` en `z-statements`, campos `get`/`set` antes de métodos generadores (`*a()`) y `/` como división tras `FunctionExpression`/`ClassExpression` en `z-functions`, y `TypeError` en `#x in <no-objeto>` en `z-interpreter`. Cierre al **100.0% absoluto** de **`language/identifiers` (268/268)** — **89 / 92 áreas de Test262 al 100.0%** (`26/28` en `test/language/`, `63/64` en `test/built-ins/`), con `language/expressions` en **99.84% [10,497/10,514]** y `language/statements` en **99.70% [8,838/8,865]**.
 - **TC39 Stage 3 Decorators + `break`/`continue` en Bytecode VM para scripts top-level (`z-lexer v0.1.7`, `z-parser v0.1.14`, `z-statements v0.2.15`, `z-functions v0.2.15`, `z-interpreter@9093209` `v0.4.40`, `z-run@c674dee` `v0.1.21`, 45,606 PASS / 99.93% exacto, `TIMEOUT=0`, 0 CRASH)**: **+14 / 14 FAIL→PASS (100.0%)** vs `780709e` (**0 regresiones**; solo quedan **33 FAILs** en todo Test262: 30 TCO y 3 `z-regex`): token `@` (`.punct_at`) en `z-lexer`, `parseDecorator` (`@id`, `@a.b.#priv`, `@a.b(args)`, `@(expr)`) y despacho a `ClassExpression` en `z-parser`, `ClassDeclaration` / `export @dec class` en `z-statements`, `DecoratorList` en `ClassNode`/`ClassElement` (rechazando decorators sobre `constructor`, `static {}` y `;`) en `z-functions`, y evaluación/aplicación Stage 3 completa en `z-interpreter` (`IsCallable`, aplicación bottom-up, `context` + `addInitializer`, reemplazo de métodos/constructores, transformers de campos con tracing/sweep en GC, y normalización/validación de `#priv` con escapes Unicode en `static {}`). Además, desbloqueo de `break`/`continue` en `BytecodeEmitter.emitScript`, eliminando el fallback al tree-walker en `decodeURI/S15.1.3.1_A2.5_T1.js` y `decodeURIComponent/S15.1.3.2_A2.5_T1.js` (~1.83× más rápidos, `TIMEOUT=0` estable bajo `JOBS=3`). **`language/expressions` sube a `99.89%` [10,502/10,514]** y **`language/statements` sube a `99.80%` [8,847/8,865]**.
 - **ES2015 Proper Tail Calls (TCO) — 100.0% absoluto en `test/language/` (`z-interpreter@074e9bd` `v0.4.41`, `z-run@1a1ec34` `v0.1.22`, 45,636 PASS / 99.993% [100.0% en REPORT.md], `TIMEOUT=0`, 0 CRASH)**: **+30 / 30 FAIL→PASS (100.0%)** vs `9093209` (**0 regresiones**, **0 cambios en repos externos**): opcodes `.tail_call` / `.tail_call_global` en la Bytecode VM reutilizando `frame.reg_base` y `frames[frame_count - 1]` in-place (preservando `return_reg`/`saved_strict` y `owns_this`) con `emitTailReturn` propagando posición de cola ECMA-262 15.10 (`.paren`, `.sequence`, `.conditional`, `.logical`, `.call` cuando `try_depth == 0` y arrow concise bodies); más trampoline O(1) en el Tree-Walker (`PendingTailCall`, `error.JsTailCall`, `evalTailExpression`/`evalCallTail`/`evalTaggedTemplateTail`, verificación de realm y gating exacto para `try`/`catch`/`finally`, `for-in`/`for-of`, `using`/`await using`, trazado en GC). **Cierre al 100.0% absoluto de `test/language/` completo (28 / 28 áreas: `expressions` 10,514/10,514, `statements` 8,865/8,865) — 91 / 92 áreas de todo Test262 al 100.0%**, restando únicamente **3 FAILs** en `test/built-ins/RegExp` (`z-regex`).
+- **Cierre de los 3 FAILs de `z-regex` — 100.000% absoluto en Test262 (`z-regex v0.9.7`, `z-interpreter@ee4ec8d` `v0.4.42`, `z-run@66ea4ab` `v0.1.23`, 45,639 PASS / 100.000%, 0 FAIL, `TIMEOUT=0`, 0 CRASH)**: **+3 / 3 FAIL→PASS (100.0%)** vs `074e9bd` (**0 regresiones**): `-` como extremo derecho de rango en clases fuera de `/v` (`[a--z]` → `SyntaxError`, `[!--z]` y `[---]` como rangos válidos), lookarounds anidados dentro de lookbehinds de longitud variable (el post-pass `*_B` del codegen respeta la dirección propia de cada lookaround interno), y lookbehind backward completo bajo `/u` y `/v` (capturas, backreferences con decodificación por code point, longitud variable). Propagado sin diamantes a toda la cascada (`z-lexer v0.1.8` → `z-string v0.4.7` → `z-parser v0.1.15` → `z-value v0.1.15` → `z-voca v0.2.2` → `z-statements v0.2.16` → `z-json v0.2.2` → `z-toml`/`z-yaml v0.3.2` → `z-functions v0.2.16`). **Cierre al 100.0% absoluto de `built-ins/RegExp` (1,878/1,878) — 92 / 92 áreas de Test262 al 100.0%** (`28/28` en `test/language/`, `64/64` en `test/built-ins/`).
 
 Compared with the October v0.2.0 sweep, zero real PASS regressions reproduced.
-The lookbehind test `test/built-ins/RegExp/named-groups/lookbehind.js` remains a known gap: z-regex v0.9.6 does not support backward lookbehind with captures under `u` (`/(?<=(?<a>\w){3})f/u`).
 
-Input: `/tmp/sweep-074e9bd.jsonl`.
+Input: `/tmp/sweep-ee4ec8d.jsonl`.
 Regenerate the committed report with:
 
 ```sh
-python3 report.py /tmp/sweep-074e9bd.jsonl > REPORT.md
+python3 report.py /tmp/sweep-ee4ec8d.jsonl > REPORT.md
 ```
 
 ## Historical measurement: z-interpreter v0.1.0 / Zig 0.17.0
